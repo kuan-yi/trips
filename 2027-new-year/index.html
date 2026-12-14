@@ -1404,9 +1404,9 @@ window.MapHelpers = {
     var places = options.places || [];
     var map = L.map(container, {zoomControl:true, attributionControl:true, scrollWheelZoom:false, tap:true});
     var dark = options.baseStyle === 'dark';
-    var tiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/' + (dark ? 'dark_all' : 'rastertiles/voyager') + '/{z}/{x}/{y}{r}.png', {
-      subdomains:'abcd', maxZoom:19,
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
     var failed = 0, loaded = 0;
     tiles.on('tileerror', function(){ failed++; if (!loaded && failed > 6){ try{ map.remove(); }catch(e){} onUnavailable(); } });
