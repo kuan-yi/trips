@@ -718,7 +718,7 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 </div>
 <div class="place-strip-wrap">
 <div class="strip-head">
-<b id="itinTitle">Day 1・新竹往桃園玩</b>
+<b id="itinTitle">Day 1・新竹往桃園玩（景點參考，待定案）</b>
 <span>左右滑・點卡片亮標記</span>
 </div>
 <ol class="place-strip" id="itinList" aria-label="地點卡片，左右滑動，點卡片在地圖上亮起標記"></ol>
@@ -1589,7 +1589,7 @@ return '<li class="strip-item"><button type="button" class="strip-card" data-cod
 }
 function renderList(day){
 document.getElementById('itinTitle').textContent =
-day === 1 ? 'Day 1・新竹往桃園玩' : 'Day 2・海線／桌遊咖啡廳';
+day === 1 ? 'Day 1・新竹往桃園玩（景點參考，待定案）' : 'Day 2・海線／桌遊咖啡廳（景點參考，待定案）';
 var html = '';
 if (day === 2){ var st = currentListStart(); html += stripCard(st, st.code, st.label, st.sub, '09:15', 'stay'); }
 SLOTS[day].forEach(function(slot){
