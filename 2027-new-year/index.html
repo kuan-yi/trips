@@ -1441,7 +1441,7 @@ window.MapHelpers = {
         if (prev !== null && markers[prev]) markers[prev].setIcon(icon(prev));
         if (selected !== null && markers[selected]){
           markers[selected].setIcon(icon(selected)); markers[selected].setZIndexOffset(1000);
-          map.panTo(markers[selected].getLatLng(), {animate:true});
+          var ll = markers[selected].getLatLng(); if (!map.getBounds().pad(-0.1).contains(ll)) map.panTo(ll, {animate:true});
         }
       },
       destroy: function(){ try{ map.remove(); }catch(e){} }
