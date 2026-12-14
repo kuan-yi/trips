@@ -1431,10 +1431,12 @@ window.MapHelpers = {
       markers.push(m);
     });
     map.on('click', function(){ options.onSelectPlace && options.onSelectPlace(null); });
-    if (places.length){
-      map.fitBounds(L.latLngBounds(places.map(function(p){ return [p.lat, p.lng]; })), {padding:[28,28], maxZoom:14});
+    function fit(){
+      if (!places.length) return;
+      map.fitBounds(L.latLngBounds(places.map(function(p){ return [p.lat, p.lng]; })), {padding:[24,24], maxZoom:14, animate:false});
     }
-    setTimeout(function(){ map.invalidateSize(); }, 200);
+    fit();
+    setTimeout(function(){ map.invalidateSize(); fit(); }, 250);
     return {
       selectPlace: function(i){
         var prev = selected; selected = (i === null || i === undefined) ? null : i;
