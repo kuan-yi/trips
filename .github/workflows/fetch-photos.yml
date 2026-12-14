@@ -1,0 +1,47 @@
+name: 下載網頁照片（手動執行）
+# 只在 Actions 頁面按「Run workflow」才會跑，推程式碼不會自動執行。
+# 照片清單：.github/photo-list.tsv；說明見 README「新增照片」。
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp
+      - name: Download photos
+        run: |
+          mkdir -p /tmp/dl
+          : > .github/photo-result.txt
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          while IFS=$'\t' read -r folder name url ref; do
+            case "$folder" in ''|'#'*) continue;; esac
+            case "$folder$name" in *..*|*/*/*) echo "SKIP $folder/$name bad-path" >> .github/photo-result.txt; continue;; esac
+            dest="$folder/assets/$name.jpg"
+            if [ -f "$dest" ]; then echo "HAVE $dest" >> .github/photo-result.txt; continue; fi
+            mkdir -p "$folder/assets"
+            out="/tmp/dl/$name"
+            code=$(curl -sSL --max-time 40 -A "$UA" -e "$ref" -H 'Accept: image/avif,image/webp,image/*,*/*;q=0.8' -o "$out" -w '%{http_code}' "$url" || echo ERR)
+            mime=$(file -b --mime-type "$out" 2>/dev/null || echo none)
+            size=$(stat -c %s "$out" 2>/dev/null || echo 0)
+            if [ "$code" = "200" ] && [[ "$mime" == image/* ]] && [ "$size" -gt 15000 ]; then
+              if convert "$out[0]" -auto-orient -resize '1200x1200>' -strip -quality 82 "$dest"; then
+                echo "OK   $dest $(identify -format '%wx%h' "$dest")" >> .github/photo-result.txt
+              else
+                echo "FAIL $dest convert-error" >> .github/photo-result.txt
+              fi
+            else
+              echo "FAIL $dest http=$code $mime $size" >> .github/photo-result.txt
+            fi
+          done < .github/photo-list.tsv
+          cat .github/photo-result.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898273+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*/assets' .github/photo-result.txt
+          git commit -m "下載網頁照片" || echo "nothing to commit"
+          git push
