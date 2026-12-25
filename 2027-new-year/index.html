@@ -699,13 +699,14 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 <button type="button" data-layer="2" aria-pressed="false" onclick="pickLayer(2)">Day 2<span class="ls-s">1/3 海線／桌遊咖啡廳</span></button>
 </div>
 <div class="map-wrap">
-<div class="map-box" id="overviewMap" role="application" aria-label="行程地圖，點下方卡片，標記會亮起來"></div>
+<div class="map-box" id="overviewMap" role="application" aria-label="行程地圖，點標記看店名"></div>
 <div class="map-fallback" id="mapFallback" hidden>
-<p><b>地圖載入失敗</b><br>下方卡片仍可左右滑看地點。</p>
+<p><b>地圖載入失敗</b><br>下面的行程邏輯和口袋名單都還能看。</p>
 </div>
 </div>
 </div>
-<div class="place-strip-wrap">
+<p class="map-cap" id="mapCap">點地圖上的標記看是哪裡</p>
+<div class="place-strip-wrap" hidden>
 <div class="strip-head">
 <b id="itinTitle">Day 1・新竹往桃園玩（景點參考，待定案）</b>
 <span>左右滑・點卡片亮標記</span>
@@ -714,8 +715,30 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 <div class="strip-dots" id="stripDots" aria-hidden="true"></div>
 </div>
 </div>
+</section>
+<section id="plan">
+<div class="day-head">
+<span class="day-badge">行程邏輯</span>
+<h2>新竹往北，桃園過夜</h2>
+</div>
+<p class="day-sub">先看順序就好，點地名會跳到介紹。</p>
+<div class="fl">
+<h3>Day 1<small>1/2（六）</small></h3>
+<ol>
+<li><b class="fl-t">11:30</b><div><b>午餐集合，五選一</b><p class="fl-p"><a href="#pool" data-go="senyao">森窯</a><a href="#pool" data-go="gengye">耕野月眉</a><a href="#pool" data-go="dashan">大山北月</a><a href="#pool" data-go="xiangwu">晌午粄食</a><a href="#pool" data-go="beipu">北埔老街</a></p></div></li>
+<li><b class="fl-t">下午</b><div><b>一路往北玩，順路挑 1–3 站</b><p class="fl-p"><a href="#pool" data-go="emeihu">峨眉湖大佛</a><a href="#pool" data-go="yeshan">野山田＋丹也</a><a href="#pool" data-go="ganxin">柑心園</a><a href="#pool" data-go="qilong">騎龍古道</a><a href="#pool" data-go="fudu">福杜咖啡</a><a href="#pool" data-go="weiwei">柿餅農場</a></p></div></li>
+<li><b class="fl-t">18:00</b><div><b>入住，放行李</b><p class="fl-p"><a href="#pool" data-go="d1-stay">里萊行旅</a></p></div></li>
+<li><b class="fl-t">晚上</b><div><b>吃晚餐，再回里萊聊天</b><p class="fl-p"><a href="#pool" data-go="chuanyu">晚餐兩種吃法</a><a href="#pool" data-go="library">旅館附近走走</a></p></div></li>
+</ol>
+<h3>Day 2<small>1/3（日）</small></h3>
+<ol>
+<li><b class="fl-t">早上</b><div><b>睡飽，在里萊吃早餐</b></div></li>
+<li><b class="fl-t">中午</b><div><b>午餐二選一，玩到下午</b><p class="fl-p"><a href="#pool" data-go="zhuwei">海線</a><a href="#pool" data-go="wandou">桌遊咖啡</a></p></div></li>
+<li><b class="fl-t">16:00</b><div><b>各自回家</b></div></li>
+</ol>
+</div>
 <details class="panel routes-details" style="margin-top:14px">
-<summary>各點車程</summary>
+<summary>各點車程・回家時間</summary>
 <table class="routes">
 <tr><td>竹南 → 森窯<span class="sub">（午餐候選）</span></td><td>約 48 分鐘<span class="sub">・46 公里</span></td></tr>
 <tr><td>永和 → 森窯<span class="sub">（午餐候選）</span></td><td>約 71 分鐘<span class="sub">・78 公里</span></td></tr>
@@ -726,115 +749,19 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 <tr><td>竹圍漁港 → 草漯沙丘</td><td>約 25 分鐘</td></tr>
 <tr><td>里萊行旅 → 玩逗樹咖啡<span class="sub">（室內版）</span></td><td>約 20–25 分鐘</td></tr>
 <tr><td>玩逗樹 → 台 66 接台 61 回家<span class="sub">（室內版）</span></td><td>約 1 小時</td></tr>
+<tr><td>海線 → 回汐止<br><span class="sub">台 61 → 台 64 → 國 3</span></td><td>約 50 分鐘</td></tr>
+<tr><td>海線 → 回永和<br><span class="sub">台 61 → 台 64 → 國 3 中和</span></td><td>約 51 分鐘</td></tr>
+<tr><td>海線 → 回竹南<br><span class="sub">台 61 南下，連假最後一天南下車少；也可竹圍午餐後先走，約 50 分鐘</span></td><td>約 56 分鐘</td></tr>
 </table>
-<p style="color:var(--muted); font-size:.85rem; margin:10px 0 0">順暢路況估計。</p>
+<p style="color:var(--muted); font-size:.85rem; margin:10px 0 0">順暢路況估計。台 61 林口–蘆竹段施工改道，往北的人注意。</p>
 </details>
-</section>
-<section id="plan">
-<div class="day-head">
-<span class="day-badge">行程邏輯</span>
-<h2>新竹往北，桃園過夜</h2>
-</div>
-<p class="day-sub"><b>Day 1</b> 11:30 在選好的餐廳集合，吃完往北玩，18:00 到桃園里萊入住；晚餐在藝文特區周邊吃、逛，餐後回里萊集合。<br><b>Day 2</b> 睡飽吃早餐，午餐「海線／桌遊咖啡廳」二選一。下午的景點從口袋名單挑順路的。</p>
-
-<div class="tl">
-
-<article class="stop">
-<div class="card"><div class="card-in">
-<div class="time-row"><span class="time">11:30</span><span class="tag meet">午餐集合</span><span class="tag opt">五選一</span></div>
-<h3>先選一間餐廳，就從那裡開始</h3>
-<p>大家約 11:30 直接在餐廳會合，悠哉吃兩小時，再一路往北玩。</p>
-<div class="logic-list"><div class="logic-group"><ul><li><b>森窯 have a Picnic</b><span class="d">：杉木林裡野餐吃窯烤披薩。在戶外，選這間要再選一間雨天備案</span></li><li><b>耕野月眉客家菜</b><span class="d">：米其林推薦的客家合菜，假日建議先訂位</span></li><li><b>大山北月</b><span class="d">：廢校改成的餐廳，有大草皮，只收現金</span></li><li><b>晌午粄食</b><span class="d">：米其林必比登的客家粄食，只收現金</span></li><li><b>北埔老街</b><span class="d">：紅磚老街慢慢逛，粄條、擂茶都有</span></li></ul></div></div>
-<p class="logic-more">每一間的照片、地址、米茶規則，看下面的 <a href="#pool">口袋名單</a>。</p>
-</div></div>
-</article>
-
-<article class="stop">
-<div class="card"><div class="card-in">
-<div class="time-row"><span class="time">下午</span><span class="tag stay">順路挑 1–3 站</span></div>
-<h3>吃飽往北玩</h3>
-<p>從餐廳出發，挑順路的地方，18:00 前到里萊就好。</p>
-<div class="logic-list"><div class="logic-group"><h4>峨眉</h4><ul><li><b>峨眉湖＋天恩彌勒大佛</b><span class="d">：湖邊散步，看 72 公尺大佛</span></li><li><b>野山田＋丹也咖啡</b><span class="d">：窯烤麵包配咖啡</span></li><li><b>柑心園</b><span class="d">：採橘，1/2 可能還沒開園</span></li></ul></div><div class="logic-group"><h4>橫山</h4><ul><li><b>騎龍古道</b><span class="d">：約 1 小時的好走步道，天氣不好就跳過</span></li></ul></div><div class="logic-group"><h4>關西・新埔</h4><ul><li><b>東山農園＋福杜咖啡</b><span class="d">：先訂了 15:00，沒選可以取消</span></li><li><b>新埔柿餅農場</b><span class="d">：晴天才有曬柿</span></li></ul><p class="logic-foot">這一區最靠近桃園，適合排在最後</p></div></div>
-</div></div>
-</article>
-
-<article class="stop" id="stop-lilai">
-<div class="card">
-<div class="gallery-wrap"><div class="gallery"><img src="assets/lilai-room.jpg" alt="里萊行旅 New 尊榮雙人房" loading="lazy" /><img src="assets/lilai-premier-arch.jpg" alt="里萊行旅 New 尊榮雙人房，粉色拱形床頭" loading="lazy" /><img src="assets/lilai-premier-purple.jpg" alt="里萊行旅 New 尊榮雙人房，紫色天花板與木牆" loading="lazy" /><img src="assets/lilai-premier-overview.jpg" alt="里萊行旅 New 尊榮雙人房全景" loading="lazy" /><img src="assets/lilai-premier-tub.jpg" alt="里萊行旅 New 尊榮雙人房的按摩浴缸" loading="lazy" /><img src="assets/lilai.jpg" alt="里萊行旅外觀" loading="lazy" /></div><span class="gal-count">左右滑看 6 張</span></div>
-<p class="photo-credit">房間照片來源：里萊行旅官網、Booking.com，各房裝潢不同，實際房間以入住為準</p>
-<div class="card-in">
-<div class="time-row"><span class="time">18:00</span><span class="tag meet">固定點・住宿</span><span class="tag stay">已訂房</span></div>
-<h3>里萊行旅・入住休息</h3>
-<p class="addr">桃園市桃園區天祥七街 25 號</p>
-<p>3 間 New 尊榮雙人房，含早餐、獨立車庫。</p>
-<p><b>已訂房。</b>官網房價 NT$3,280／間／晚（週六價，含早餐 2 客），3 間共 NT$9,840；實際金額以訂房確認為準。</p>
-<ul class="notes">
-<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="15" cy="6.5" r="2"/><circle cx="19" cy="10.5" r="2"/><path d="M12 11.5c2.9 0 5.5 2.4 5.5 5 0 1.9-1.5 3-3.4 3-1.2 0-1.7-.4-2.6-.4s-1.4.4-2.6.4c-1.9 0-3.4-1.1-3.4-3 0-2.6 2.6-5 5.5-5z"/></svg></span>
-<span><b>米茶：</b>寵物清潔費 NT$300（只有硯家要付）。</span></li>
-<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-<span><b>時間：</b>入住 18:00、退房 12:00。</span></li>
-<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-<span><b>入住前再問旅館：</b>寶寶同住、嬰兒澡盆、禁菸房、早餐狗狗規則、能否提早入住。</span></li>
-</ul>
-<div class="actions">
-<a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=里萊行旅+桃園" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>導航到里萊行旅</a>
-<a class="btn" href="tel:+88633178800">電話 03-3178800</a>
-<a class="btn" href="https://www.agoda.com/zh-hk/lilaiinn-taoyuan/hotel/taoyuan-tw.html" target="_blank" rel="noopener">看住客評價</a>
-</div>
-</div></div>
-</article>
-
-<article class="stop">
-<div class="card"><div class="card-in">
-<div class="time-row"><span class="time">晚餐後</span><span class="tag meet">集合點</span></div>
-<h3>晚餐後回里萊・吃喝聊天</h3>
-<p>藝文特區周邊吃晚餐、逛逛，一起吃或分開吃都可以；餐後回里萊集合聊天。</p>
-</div></div>
-</article>
-
-<article class="stop">
-<div class="card"><div class="card-in">
-<div class="time-row"><span class="time">09:15</span><span class="tag stay">Day 2</span></div>
-<h3>里萊早餐・睡到自然醒</h3>
-<p>用餐至 10:00，12:00 前退房。</p>
-</div></div>
-</article>
-
-<article class="stop">
-<div class="card"><div class="card-in">
-<div class="time-row"><span class="time">12:30</span><span class="tag opt">二選一・都要訂位</span></div>
-<h3>Day 2 午餐二選一</h3>
-<div class="logic-list">
-<div class="logic-group"><h4>海線・竹圍漁港十三姨</h4><ul><li><b>漁港十三姨</b><span class="d">：寵物友善海鮮餐廳，有剝蝦服務；也可以去魚市場買海鮮代客料理</span></li></ul><p class="logic-foot">下午接海線：草漯沙丘＋燈塔、許厝港濕地</p></div>
-<div class="logic-group"><h4>桌遊咖啡廳・玩逗樹</h4><ul><li><b>玩逗樹咖啡中原店</b><span class="d">：午餐＋桌遊到下午，有寵物餐，假日限時 6 小時</span></li></ul><p class="logic-foot">約 16:00 結束回家</p></div>
-</div>
-<p class="logic-more">兩邊的詳細介紹在 <a href="#pool-d2lunch">口袋名單・Day 2 午餐</a>。</p>
-</div></div>
-</article>
-
-<article class="stop">
-<div class="card"><div class="card-in">
-<div class="time-row"><span class="time">16:00</span></div>
-<h3>約 16:00 結束・各自回家</h3>
-<p><b>海線版：</b>從海線景點出發，走台 61：</p>
-<table class="routes">
-<tr><td>回汐止<br><span class="sub">台 61 → 台 64 → 國 3</span></td><td>約 50 分鐘</td></tr>
-<tr><td>回永和<br><span class="sub">台 61 → 台 64 → 國 3 中和</span></td><td>約 51 分鐘</td></tr>
-<tr><td>回竹南<br><span class="sub">台 61 南下，連假最後一天南下車少；也可竹圍午餐後先行南下，約 50 分鐘</span></td><td>約 56 分鐘</td></tr>
-</table>
-<p style="margin-top:12px">台 61 林口–蘆竹段施工改道，往北的人注意。</p>
-<p><b>室內版：</b>約 16:00 從玩逗樹出發，台 66 接台 61，約 1 小時。</p>
-</div></div>
-</article>
-
-</div>
 </section>
 <section id="pool">
 <div class="day-head">
 <span class="day-badge">口袋名單</span>
 <h2>白天想去哪？</h2>
 </div>
-<p class="day-sub">依「區域」分組，順路挑就好，不用全去。<br>大家抽空看介紹，不急著訂下，歡迎提供其他景點。</p>
+<p class="day-sub">介紹都在這裡，依區域分組，看看你們喜歡哪些。<br>看完最下面就可以選路線。</p>
 <div class="pool-group" id="pool-beipu">
 <h3 class="pool-h">北埔</h3>
 <p class="pool-sub">兩個都能當午餐。森窯在最南邊，吃完不一定要接北埔老街，往北順路的景點都可以排（例如峨眉、橫山、新埔柿餅農場）。</p>
@@ -1107,6 +1034,34 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 </div>
 </div></div>
 </div>
+<div class="pool-group" id="pool-stay">
+<h3 class="pool-h">住宿</h3>
+<div id="stop-lilai">
+<div class="card">
+<div class="gallery-wrap"><div class="gallery"><img src="assets/lilai-room.jpg" alt="里萊行旅 New 尊榮雙人房" loading="lazy" /><img src="assets/lilai-premier-arch.jpg" alt="里萊行旅 New 尊榮雙人房，粉色拱形床頭" loading="lazy" /><img src="assets/lilai-premier-purple.jpg" alt="里萊行旅 New 尊榮雙人房，紫色天花板與木牆" loading="lazy" /><img src="assets/lilai-premier-overview.jpg" alt="里萊行旅 New 尊榮雙人房全景" loading="lazy" /><img src="assets/lilai-premier-tub.jpg" alt="里萊行旅 New 尊榮雙人房的按摩浴缸" loading="lazy" /><img src="assets/lilai.jpg" alt="里萊行旅外觀" loading="lazy" /></div><span class="gal-count">左右滑看 6 張</span></div>
+<p class="photo-credit">房間照片來源：里萊行旅官網、Booking.com，各房裝潢不同，實際房間以入住為準</p>
+<div class="card-in">
+<div class="time-row"><span class="tag meet">已訂房</span><span class="tag stay">18:00 入住</span></div>
+<h3>里萊行旅</h3>
+<p class="addr">桃園市桃園區天祥七街 25 號</p>
+<p>3 間 New 尊榮雙人房，含早餐、獨立車庫。</p>
+<p><b>已訂房。</b>官網房價 NT$3,280／間／晚（週六價，含早餐 2 客），3 間共 NT$9,840；實際金額以訂房確認為準。</p>
+<ul class="notes">
+<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="15" cy="6.5" r="2"/><circle cx="19" cy="10.5" r="2"/><path d="M12 11.5c2.9 0 5.5 2.4 5.5 5 0 1.9-1.5 3-3.4 3-1.2 0-1.7-.4-2.6-.4s-1.4.4-2.6.4c-1.9 0-3.4-1.1-3.4-3 0-2.6 2.6-5 5.5-5z"/></svg></span>
+<span><b>米茶：</b>寵物清潔費 NT$300（只有硯家要付）。</span></li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+<span><b>時間：</b>入住 18:00、早餐到 10:00、12:00 前退房。</span></li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+<span><b>入住前再問旅館：</b>寶寶同住、嬰兒澡盆、禁菸房、早餐狗狗規則、能否提早入住。</span></li>
+</ul>
+<div class="actions">
+<a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=里萊行旅+桃園" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>導航到里萊行旅</a>
+<a class="btn" href="tel:+88633178800">電話 03-3178800</a>
+<a class="btn" href="https://www.agoda.com/zh-hk/lilaiinn-taoyuan/hotel/taoyuan-tw.html" target="_blank" rel="noopener">看住客評價</a>
+</div>
+</div></div>
+</div>
+</div>
 <div class="pool-group" id="pool-taoyuan">
 <h3 class="pool-h">桃園・住宿周邊</h3>
 <p class="pool-sub">入住後在這一帶吃晚餐、散步。</p>
@@ -1338,9 +1293,10 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 </div>
 </section>
 <a class="play" id="play" href="https://claude.ai/artifact/5owW8Zm8HRWqz8JeFmTg5r" target="_blank" rel="noopener">
+<span class="play-k">都看完了嗎？</span>
 <span class="play-t">選你們的路線</span>
-<span class="play-s">邊走邊選，午餐、景點、晚餐一次決定。<br>12/27（日）晚上前，把圖卡分享到群組。</span>
-<span class="play-b">開始選 <span aria-hidden="true">→</span></span>
+<span class="play-s">午餐、景點、晚餐一次決定。<br>12/27（日）晚上前，把圖卡分享到群組。</span>
+<span class="play-go"><span>點這裡開始</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
 <img src="assets/play-scene.webp" alt="" />
 </a>
 </main>
@@ -1359,6 +1315,16 @@ panels[j].hidden = panels[j].getAttribute('data-key')!== key;
 }
 
 
+/* 地名連結：切到那張卡片再捲過去 */
+var GO = {senyao:['beipu','A'],beipu:['beipu','B'],gengye:['emei','A'],emeihu:['emei','B'],yeshan:['emei','C'],ganxin:['emei','D'],xiangwu:['hengshan','A'],qilong:['hengshan','B'],dashan:['hengshan','C'],fudu:['guanxi','A'],weiwei:['guanxi','B'],jinhan:['guanxi','B'],shrine:['taoyuan','A'],library:['taoyuan','B'],nankan:['taoyuan','C'],nanping:['taoyuan','D'],market:['taoyuan','E'],zhuwei:['d2lunch','A'],wandou:['d2lunch','B'],dune:['d2','A'],light:['d2','A'],xucuo:['d2','B']};
+document.addEventListener('click', function(e){
+var a = e.target.closest && e.target.closest('[data-go]'); if (!a) return;
+var c = a.getAttribute('data-go'), g = GO[c], el;
+if (g){ pickOpt(g[0], g[1]); var p = document.querySelector('[data-opt-panel="' + g[0] + '"][data-key="' + g[1] + '"]'); el = p && p.closest('.pool-group'); }
+else el = document.getElementById(c === 'chuanyu' ? 'pool-dinner' : 'pool-stay');
+if (!el) return; e.preventDefault();
+el.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+});
 (function(){
 var bar = document.getElementById('scrollProgress');
 function onScroll(){
@@ -1685,6 +1651,11 @@ if (map && sub >= 0){
 try { map.selectPlace(sub); } catch(e){}
 }
 }
+function cap(p){
+var el = document.getElementById('mapCap');
+if (!p){ el.textContent = '點地圖上的標記看是哪裡'; return; }
+el.innerHTML = '<b>' + p.label + '</b><a href="#pool" data-go="' + p.code + '">看介紹</a>';
+}
 var mapSeq = 0;
 function showFallback(seq){
 if (seq !== undefined && seq !== mapSeq) return;
@@ -1717,7 +1688,7 @@ var container = document.createElement('div');
 container.className = 'map-box';
 container.id = 'overviewMap';
 container.setAttribute('role', 'application');
-container.setAttribute('aria-label', '行程地圖，點下方卡片，標記會亮起來');
+container.setAttribute('aria-label', '行程地圖，點標記看店名');
 old.parentNode.replaceChild(container, old);
 document.getElementById('mapFallback').hidden = true;
 mapFailed = false;
@@ -1729,11 +1700,11 @@ baseStyle: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 
 marker: function(place, index, selected){ return markerHtml(place, selected); },
 onSelectPlace: function(index){
 if (seq !== mapSeq) return;
-if (index === null || index === undefined){ clearSelection(); return; }
+if (index === null || index === undefined){ clearSelection(); cap(null); return; }
 var place = listForMap[index];
 if (!place) return;
 current = places[place.gi] || place;
-scrollStripTo(highlight(place.gi));
+highlight(place.gi); cap(places[place.gi] || place);
 }
 }, function(){ showFallback(seq); });
 } catch(e){ showFallback(seq); }
@@ -1747,7 +1718,7 @@ btns[i].setAttribute('aria-pressed', Number(btns[i].getAttribute('data-layer')) 
 renderList(day);
 clearSelection();
 mountMapView();
-var firstCard = listEl.querySelector('.strip-card'); if (firstCard) selectGi(Number(firstCard.getAttribute('data-gi')));
+cap(null);
 }
 window.pickLayer = function(day){
 if (day === layer && map && !mapFailed) return;
@@ -1777,18 +1748,30 @@ mountLayer(1);
 @media (hover:hover) and (pointer:fine){ .hs-btn{display:flex} }
 .nav a.nav-play{color:#c2481c;font-weight:800}
 #play{scroll-margin-top:84px}
-/* 進遊戲的橫幅 */
-.play{position:relative;display:block;overflow:hidden;margin:44px 0 18px;padding:24px 22px 0;border-radius:18px;background:#e5602f;color:#fdf3df;text-decoration:none;box-shadow:0 10px 26px rgba(120,50,20,.24);transition:transform .16s}
-.play:active{transform:scale(.985)}.play:focus-visible{outline:3px solid #1f4b3b;outline-offset:3px}
+/* 選路線：整張就是一個按鈕 */
+.play{position:relative;display:block;overflow:hidden;margin:44px 0 26px;padding:24px 22px 0;border-radius:20px;background:#e5602f;color:#fdf3df;text-decoration:none;box-shadow:0 8px 0 #ad4219,0 18px 28px rgba(120,50,20,.28);transition:transform .14s,box-shadow .14s,background .2s;-webkit-tap-highlight-color:transparent}
+.play:hover{background:#ea6a39}.play:active{transform:translateY(6px);box-shadow:0 2px 0 #ad4219,0 6px 12px rgba(120,50,20,.28)}.play:focus-visible{outline:3px solid #1f4b3b;outline-offset:4px}
 .play::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:44px;background:#1f4b3b;border-radius:50% 50% 0 0/22px 22px 0 0}
 .play>span{display:block;position:relative;z-index:2}
-.play-t{font:900 38px/1.15 "Noto Serif TC","Songti TC",serif}
-.play-s{margin-top:9px;font-size:15.5px;line-height:1.65}
-.play .play-b{display:inline-block;margin-top:15px;padding:11px 24px 12px;border-radius:99px;background:#1f4b3b;font-weight:700;font-size:16.5px}
-.play img{position:relative;z-index:1;display:block;width:100%;max-width:560px;margin:16px auto 0;padding-bottom:13px}
-.play img{z-index:3}
-@media(min-width:720px){.play{padding:34px 34px 0}.play-t{font-size:48px}.play img{position:absolute;right:20px;bottom:0;width:50%;margin:0}.play .play-b{margin-bottom:62px}}
-@media(prefers-reduced-motion:reduce){.play{transition:none}}
+.play-k{font-size:16px;font-weight:700}
+.play-t{margin-top:3px;font:900 39px/1.2 "Noto Serif TC","Songti TC",serif}
+.play-s{margin-top:8px;font-size:15.5px;line-height:1.65}
+.play>.play-go{display:flex;align-items:center;justify-content:flex-end;gap:13px;margin-top:12px;font-weight:800;font-size:18px}
+.play-go i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fdf3df;color:#d5501f;transition:transform .16s}.play-go svg{width:31px;height:31px}
+.play:hover .play-go i{transform:translateX(4px)}.play:active .play-go i{transform:translateX(8px)}
+.play img{position:relative;z-index:3;display:block;width:100%;max-width:560px;margin:10px auto 0;padding-bottom:13px}
+@media(min-width:720px){.play{padding:34px 34px 74px}.play-t{font-size:50px}.play img{position:absolute;right:20px;bottom:0;width:48%;margin:0}.play>.play-go{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.play,.play-go i{transition:none}}
+/* 行程邏輯：一眼看完 */
+.fl{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 20px 8px}
+.fl h3{margin:0 0 4px;font-size:1.3rem}.fl h3 small{margin-left:9px;font-size:.88rem;font-weight:500;color:var(--muted)}
+.fl ol{list-style:none;margin:0 0 20px;padding:0}.fl li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.fl-t{flex:0 0 52px;color:var(--terra);font-variant-numeric:tabular-nums;line-height:1.6}.fl li>div{flex:1;min-width:0;line-height:1.6}
+.fl .fl-p{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.fl-p a{padding:7px 13px;border-radius:99px;background:var(--surface2);color:inherit;font-size:.95rem;line-height:1.4;text-decoration:none;transition:background .15s}.fl-p a:active{background:var(--line)}
+.map-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0;padding:12px 18px;color:var(--muted);font-size:.95rem}.map-cap b{color:var(--ink)}
+.map-cap a{flex:none;color:var(--terra);font-weight:700;text-underline-offset:3px}
+.pool-group{scroll-margin-top:calc(var(--nav-h,60px) + 22px)}.place-strip-wrap[hidden]{display:none}
 </style>
 <script>
 (function(){
