@@ -695,6 +695,12 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 </div>
 </nav>
 <main class="wrap">
+<a class="play" id="play" href="https://claude.ai/artifact/5owW8Zm8HRWqz8JeFmTg5r" target="_blank" rel="noopener">
+<span class="play-t">選你們的路線</span>
+<span class="play-s">邊走邊選，午餐、景點、晚餐一次決定。<br>12/28（一）前把圖卡分享到群組。</span>
+<span class="play-b">開始選 <span aria-hidden="true">→</span></span>
+<img src="assets/play-scene.webp" alt="" />
+</a>
 <section id="crew">
 <div class="day-head"><h2>同行夥伴</h2></div>
 <div class="crew-grid">
@@ -1784,6 +1790,18 @@ mountLayer(1);
 .hs-btn.prev{left:8px} .hs-btn.next{right:8px}
 .hs-btn[disabled]{opacity:0; pointer-events:none}
 @media (hover:hover) and (pointer:fine){ .hs-btn{display:flex} }
+/* 進遊戲的橫幅 */
+.play{position:relative;display:block;overflow:hidden;margin:26px 0 6px;padding:24px 22px 0;border-radius:18px;background:#e5602f;color:#fdf3df;text-decoration:none;box-shadow:0 10px 26px rgba(120,50,20,.24);transition:transform .16s}
+.play:active{transform:scale(.985)}.play:focus-visible{outline:3px solid #1f4b3b;outline-offset:3px}
+.play::after{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:44px;background:#1f4b3b;border-radius:50% 50% 0 0/22px 22px 0 0}
+.play>span{display:block;position:relative;z-index:2}
+.play-t{font:900 38px/1.15 "Noto Serif TC","Songti TC",serif}
+.play-s{margin-top:9px;font-size:15.5px;line-height:1.65}
+.play .play-b{display:inline-block;margin-top:15px;padding:11px 24px 12px;border-radius:99px;background:#1f4b3b;font-weight:700;font-size:16.5px}
+.play img{position:relative;z-index:1;display:block;width:100%;max-width:560px;margin:16px auto 0;padding-bottom:13px}
+.play img{z-index:3}
+@media(min-width:720px){.play{padding:34px 34px 0}.play-t{font-size:48px}.play img{position:absolute;right:20px;bottom:0;width:50%;margin:0}.play .play-b{margin-bottom:62px}}
+@media(prefers-reduced-motion:reduce){.play{transition:none}}
 </style>
 <script>
 (function(){
