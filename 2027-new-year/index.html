@@ -688,10 +688,10 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 </header>
 <nav class="nav" aria-label="行程段落">
 <div class="wrap nav-in">
+<a href="#play" class="nav-play">選你們的路線</a>
 <a href="#map">地點總覽</a>
 <a href="#plan">行程邏輯</a>
 <a href="#pool">口袋名單</a>
-<a href="#todo">待確認</a>
 </div>
 </nav>
 <main class="wrap">
@@ -712,7 +712,7 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 <section id="map">
 <div class="day-head">
 <span class="day-badge">MAP</span>
-<h2>地點總覽<small class="vote-note">（景點待投票）</small></h2>
+<h2>地點總覽</h2>
 </div>
 <div class="map-app">
 <div class="map-sticky" id="mapSticky">
@@ -795,6 +795,8 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 <span><b>米茶：</b>寵物清潔費 NT$300（只有硯家要付）。</span></li>
 <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
 <span><b>時間：</b>入住 18:00、退房 12:00。</span></li>
+<li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+<span><b>入住前再問旅館：</b>寶寶同住、嬰兒澡盆、禁菸房、早餐狗狗規則、能否提早入住。</span></li>
 </ul>
 <div class="actions">
 <a class="btn solid" href="https://www.google.com/maps/search/?api=1&amp;query=里萊行旅+桃園" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>導航到里萊行旅</a>
@@ -822,7 +824,7 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 
 <article class="stop">
 <div class="card"><div class="card-in">
-<div class="time-row"><span class="time">12:30</span><span class="tag opt">都要訂位・群組回覆</span></div>
+<div class="time-row"><span class="time">12:30</span><span class="tag opt">二選一・都要訂位</span></div>
 <h3>Day 2 午餐二選一</h3>
 <div class="logic-list">
 <div class="logic-group"><h4>海線・竹圍漁港十三姨</h4><ul><li><b>漁港十三姨</b><span class="d">：寵物友善海鮮餐廳，有剝蝦服務；也可以去魚市場買海鮮代客料理</span></li></ul><p class="logic-foot">下午接海線：草漯沙丘＋燈塔、許厝港濕地</p></div>
@@ -1249,7 +1251,7 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 </div>
 <div class="pool-group" id="pool-d2lunch">
 <h3 class="pool-h">Day 2・午餐二選一</h3>
-<p class="pool-sub">大家在群組回覆選哪一個，兩邊都要訂位。</p>
+<p class="pool-sub">在「<a href="#play">選你們的路線</a>」裡選，三組選好後再統一訂位，兩邊都要訂。</p>
 <div class="ab-switch" role="group" aria-label="Day 2・午餐二選一選擇">
 <button type="button" data-opt-btn="d2lunch" data-key="A" aria-pressed="true" onclick="pickOpt('d2lunch','A')"><span class="ab-k">海線・竹圍漁港十三姨</span><span class="ab-s">海鮮午餐・下午接海線</span></button>
 <button type="button" data-opt-btn="d2lunch" data-key="B" aria-pressed="false" onclick="pickOpt('d2lunch','B')"><span class="ab-k">桌遊咖啡廳・玩逗樹</span><span class="ab-s">午餐＋桌遊到下午</span></button>
@@ -1357,7 +1359,7 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 </div></div>
 </div>
 </section>
-<section id="todo"><div class="panel"><h3>待確認</h3><ul class="todo"><li><span class="dot"></span><span><b>Day 1 午餐選哪一間</b><br><span class="sub">五選一：森窯／耕野月眉／大山北月／晌午粄食／北埔老街。選森窯要多選一間雨天備案，1/2 早上電話預訂披薩（0958-806022）；選耕野月眉要先訂位（03-5809666）</span></span></li><li><span class="dot"></span><span><b>Day 2 午餐訂位</b><br><span class="sub">群組回覆收齊後，訂海線版十三姨或室內版玩逗樹（兩邊都要訂位）</span></span></li><li><span class="dot"></span><span><b>里萊行旅（已訂房）</b><br><span class="sub">入住前再跟旅館確認：寶寶同住、嬰兒澡盆、禁菸房、早餐狗狗規則、能否提早入住</span></span></li><li><span class="dot"></span><span><b>第一天晚餐吃法</b><br><span class="sub">狗狗能進的只有川御燒肉（單人 NT$1,000 起）；覺得太貴就分開吃，各自挑附近的餐廳，餐後回里萊集合</span></span></li><li><span class="dot"></span><span><b>福杜咖啡要不要去</b><br><span class="sub">先訂了 1/2（六）15:00–16:30，6 位大人。大家確定選這站就保留，沒選就取消訂位</span></span></li><li><span class="dot"></span><span><b>柑心園開園確認</b><br><span class="sub">每年 1 月只開約兩週，2026 年是 1/17 才開園，1/2 很可能還沒開；出發前看粉專公告，有開再預約（停車位不多）</span></span></li></ul></div></section>
+
 </main>
 <footer><div class="wrap"><p>2027 元旦小旅行・1/2–1/3</p></div></footer>
 </div>
@@ -1392,7 +1394,7 @@ links[i].classList.toggle('active', links[i].getAttribute('href') === '#' + en.t
 }
 });
 }, {rootMargin:'-35% 0px -55% 0px'});
-['map','plan','pool','todo'].forEach(function(id){
+['map','plan','pool'].forEach(function(id){
 var el = document.getElementById(id);
 if (el) spy.observe(el);
 });
@@ -1790,6 +1792,8 @@ mountLayer(1);
 .hs-btn.prev{left:8px} .hs-btn.next{right:8px}
 .hs-btn[disabled]{opacity:0; pointer-events:none}
 @media (hover:hover) and (pointer:fine){ .hs-btn{display:flex} }
+.nav a.nav-play{color:#c2481c;font-weight:800}
+#play{scroll-margin-top:84px}
 /* 進遊戲的橫幅 */
 .play{position:relative;display:block;overflow:hidden;margin:26px 0 6px;padding:24px 22px 0;border-radius:18px;background:#e5602f;color:#fdf3df;text-decoration:none;box-shadow:0 10px 26px rgba(120,50,20,.24);transition:transform .16s}
 .play:active{transform:scale(.985)}.play:focus-visible{outline:3px solid #1f4b3b;outline-offset:3px}
