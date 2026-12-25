@@ -2,26 +2,26 @@ HAVE 2027-new-year/assets/lilai-premier-arch.jpg
 HAVE 2027-new-year/assets/lilai-premier-purple.jpg
 HAVE 2027-new-year/assets/lilai-premier-overview.jpg
 HAVE 2027-new-year/assets/lilai-premier-tub.jpg
-OK   2027-new-year/assets/w-gengye-out.jpg 1024x768
-OK   2027-new-year/assets/w-gengye-room.jpg 1024x768
-OK   2027-new-year/assets/w-gengye-chicken.jpg 1024x768
-OK   2027-new-year/assets/w-gengye-pork.jpg 1024x768
-OK   2027-new-year/assets/w-gengye-pepper.jpg 1024x768
-OK   2027-new-year/assets/w-gengye-stirfry.jpg 1024x768
-OK   2027-new-year/assets/w-dashan-house.jpg 1200x800
-OK   2027-new-year/assets/w-dashan-menu.jpg 1200x800
-OK   2027-new-year/assets/w-dashan-bread.jpg 1200x800
-OK   2027-new-year/assets/w-dashan-pork.jpg 1200x800
-OK   2027-new-year/assets/w-dashan-daifuku.jpg 1200x800
-OK   2027-new-year/assets/w-dashan-leicha.jpg 1200x800
-OK   2027-new-year/assets/w-beipu-food2.jpg 700x700
-OK   2027-new-year/assets/w-beipu-tea.jpg 700x525
-OK   2027-new-year/assets/w-beipu-lane1.jpg 700x525
-OK   2027-new-year/assets/w-beipu-lane2.jpg 700x525
-OK   2027-new-year/assets/w-beipu-teahouse.jpg 700x525
-OK   2027-new-year/assets/w-emeihu-walk2.jpg 700x525
-OK   2027-new-year/assets/w-senyao-1.jpg 1200x798
-OK   2027-new-year/assets/w-senyao-2.jpg 1200x800
-OK   2027-new-year/assets/w-senyao-4.jpg 1200x675
-OK   2027-new-year/assets/w-ganxin-dog.jpg 1200x675
-OK   2027-new-year/assets/w-ganxin-tree.jpg 1200x675
+HAVE 2027-new-year/assets/w-gengye-out.jpg
+HAVE 2027-new-year/assets/w-gengye-room.jpg
+HAVE 2027-new-year/assets/w-gengye-chicken.jpg
+HAVE 2027-new-year/assets/w-gengye-pork.jpg
+HAVE 2027-new-year/assets/w-gengye-pepper.jpg
+HAVE 2027-new-year/assets/w-gengye-stirfry.jpg
+HAVE 2027-new-year/assets/w-dashan-house.jpg
+HAVE 2027-new-year/assets/w-dashan-menu.jpg
+HAVE 2027-new-year/assets/w-dashan-bread.jpg
+HAVE 2027-new-year/assets/w-dashan-pork.jpg
+HAVE 2027-new-year/assets/w-dashan-daifuku.jpg
+HAVE 2027-new-year/assets/w-dashan-leicha.jpg
+HAVE 2027-new-year/assets/w-beipu-food2.jpg
+HAVE 2027-new-year/assets/w-beipu-tea.jpg
+HAVE 2027-new-year/assets/w-beipu-lane1.jpg
+HAVE 2027-new-year/assets/w-beipu-lane2.jpg
+HAVE 2027-new-year/assets/w-beipu-teahouse.jpg
+HAVE 2027-new-year/assets/w-emeihu-walk2.jpg
+HAVE 2027-new-year/assets/w-senyao-1.jpg
+HAVE 2027-new-year/assets/w-senyao-2.jpg
+HAVE 2027-new-year/assets/w-senyao-4.jpg
+HAVE 2027-new-year/assets/w-ganxin-dog.jpg
+HAVE 2027-new-year/assets/w-ganxin-tree.jpg
