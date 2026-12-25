@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 #card .btns{width:100%;margin:0}#card .bt{display:grid;place-items:center;text-decoration:none;flex:1;height:48px;background:none;border-color:#fdf3df;color:#fdf3df}#card .bt.p{background:#e5602f;border-color:#e5602f}
 #cx{padding:8px 20px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 #ch b{display:block;font:900 23px/1.4 var(--serif)}
-#end{padding-bottom:0!important}#lk{display:flex;justify-content:center;gap:14px}#re,#lk a{padding:10px 14px;color:#fdf3df;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+#end{padding-bottom:0!important}#bk,#bk0{color:#fff8e8;font-size:13.5px;font-weight:500;letter-spacing:.04em;text-decoration:none}#bk{position:absolute;left:-6px;top:100%;padding:10px 12px 14px 6px;pointer-events:auto;text-shadow:0 1px 3px rgba(20,50,60,.5)}#bk0{padding:10px 12px;margin:-10px 0;font-size:inherit}#lk{display:flex;justify-content:center;gap:14px}#re,#lk a{padding:10px 14px;color:#fdf3df;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 #go{position:sticky;bottom:0;margin:6px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#1f4b3b;border-radius:16px 16px 0 0;box-shadow:0 -6px 16px rgba(60,25,5,.28)}
 #go #ok{margin:0 0 9px;font-size:16px;font-weight:700}#go #sd{background:#e5602f;border-color:#e5602f;color:#fff8ec;margin:0}
 .next.din em{float:right;font-size:15px;line-height:26px;color:var(--terra)}.next.din button.ok em{color:#ffd9a8}
@@ -144,16 +144,16 @@ button:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
   <div id="me"><img alt=""></div><div id="pop" role="status"></div>
   <div class="lay" id="L5"></div>
   <div id="grain"></div>
-  <div id="hud" style="opacity:0"><div class="tick"><small id="dt">1/2 星期六</small><b id="clk">11:30</b><i></i></div><button id="dots" aria-label="看全部可以去的地方"></button></div>
+  <div id="hud" style="opacity:0"><div class="tick"><small id="dt">1/2 星期六</small><b id="clk">11:30</b><i></i></div><button id="dots" aria-label="看全部可以去的地方"></button><a id="bk" href="../">‹ 回行程網頁</a></div>
   <div id="skp" aria-hidden="true">點一下畫面，直接跳過</div>
   <section id="dlg"><div id="who"></div><div id="hint"></div><div id="txt" aria-live="polite"></div><div class="btns" id="bt"></div></section>
   <section id="end" aria-labelledby="et"><div id="eh"><h2 id="et"></h2><img alt=""></div><div id="el"></div>
     <div class="day"><label for="msg">想說什麼都可以</label><textarea id="msg" maxlength="300" placeholder="想吃的、想去的、幾點集合…"></textarea></div>
-    <div id="lk"><button id="re">重走一次</button><a href="../" target="_blank" rel="noopener">看完整行程</a></div>
+    <div id="lk"><button id="re">重走一次</button><a href="../" target="_blank" rel="noopener">回行程網頁</a></div>
     <div id="go"><p id="ok" role="status"></p><button class="bt p" id="sd">做成圖卡，分享到群組</button></div></section>
   <section id="card" role="dialog" aria-modal="true" aria-label="你們的圖卡"><p id="ch"></p><img id="ci" alt=""><p id="cl">想存到手機：長按圖片，選「儲存到照片」</p><div class="btns"><button class="bt p" id="cc">複製圖片</button><button class="bt" id="cs">下載圖片</button></div><button id="cx">回到路線</button></section>
   <div id="car" role="status"></div>
-  <section id="cover" class="on"><div id="cv"><span>2027.1.2 – 1.3</span><span>新竹 → 桃園</span></div><h1><span>元旦</span><span>小旅行</span></h1><p id="en" lang="en">New Year<br>Road Trip</p><div id="line" role="group" aria-label="選你們這一組"></div><p id="hp">點自己那一組出發，選完把圖卡分享到群組</p></section>
+  <section id="cover" class="on"><div id="cv"><span>2027.1.2 – 1.3</span><a id="bk0" href="../">‹ 回行程網頁</a><span>新竹 → 桃園</span></div><h1><span>元旦</span><span>小旅行</span></h1><p id="en" lang="en">New Year<br>Road Trip</p><div id="line" role="group" aria-label="選你們這一組"></div><p id="hp">點自己那一組出發，選完把圖卡分享到群組</p></section>
   <div id="ov"></div>
   <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><div id="ph"></div><h2 id="sh"></h2><p id="sp"></p><p class="m" id="sm"></p><div class="btns"><button class="bt" id="sx">關閉</button><button class="bt p" id="sg">就吃這間</button></div></section>
 </main>
@@ -168,7 +168,6 @@ const ALL=[
  {k:'xiangwu',n:'晌午粄食',full:'晌午粄食',a:'橫山',t:'L',min:120,hook:'米其林必比登的客家粄食。',d:'粄條、粄食配小菜，簡單吃一頓客家味。',m:'約停留 2 小時・週五至週日營業，只收現金',lat:24.7212,lng:121.1142,sky:[239,209,150],w:1200,h:1000,gy:905,door:.5,np:4},
  {k:'beipu',n:'北埔老街',full:'北埔老街',a:'北埔',t:'L',pm:1,min:120,hook:'紅磚老街慢慢逛，粄條、擂茶都有。',d:'春嬌粄條等小吃可以當中餐，也可以逛巷子裡的老屋、喝擂茶、買柿餅。',m:'約停留 2 小時・小吃各吃各的',lat:24.70183,lng:121.05634,sky:[236,188,160],w:1200,h:1000,gy:905,door:.4,np:6},
  {k:'fudu',n:'福杜咖啡',full:'東山農園＋福杜咖啡',a:'關西',t:'S',book:1,min:120,hook:'先去橘園採橘子，再進去喝咖啡。',d:'橘園裡的預約制咖啡廳。可以提早到，先採橘子再進店。因為一個月只開放一次訂位，所以先訂了，沒選這站也可以取消，照自己想去的選就好。',m:'已訂 15:00・6 位，用餐 90 分鐘，人到齊才帶位',lat:24.7745,lng:121.1952,sky:[150,198,214],w:1200,h:1000,gy:905,door:.4,np:4},
- {k:'emeihu',n:'峨眉湖大佛',full:'峨眉湖＋天恩彌勒大佛',a:'峨眉',t:'S',min:60,hook:'湖邊散步，看 72 公尺高的大佛。',d:'沿著湖邊走走吹風，遠遠就看得到捧著地球的彌勒大佛。',m:'約停留 1 小時',lat:24.67888,lng:120.98044,sky:[132,190,222],w:1200,h:1200,gy:1040,stay:1,door:.36,np:6},
  {k:'danya',n:'野山田・丹也',full:'野山田＋丹也咖啡',a:'峨眉',t:'S',min:60,hook:'窯烤麵包配咖啡，下午茶時間。',d:'野山田買窯烤麵包，再到丹也喝咖啡，戶外也有座位。',m:'約停留 1 小時',lat:24.6862,lng:120.9968,sky:[170,208,190],w:1200,h:1000,gy:905,door:.46,np:7},
  {k:'ganxin',n:'柑心園',full:'峨眉柑心園',a:'峨眉',t:'S',min:60,hook:'免門票的橘子園，自己採橘子。',d:'免門票採橘。1/2 可能還沒開園，出發前要再確認。',m:'約停留 1 小時',lat:24.6728,lng:121.0112,sky:[242,206,140],w:1200,h:1000,gy:905,stay:1,door:.5,np:3},
  {k:'qilong',n:'騎龍古道',full:'騎龍古道',a:'橫山',t:'S',min:90,hook:'走過老石橋，在林子裡散步。',d:'大約 1 小時的好走步道，有石拱橋和木棧道。天氣不好就跳過。',m:'約停留 1.5 小時',lat:24.7378,lng:121.1452,sky:[164,206,178],w:1200,h:1000,gy:925,stay:1,door:.5,np:4},
@@ -257,6 +256,7 @@ function list(){const c=route[route.length-1];if(P[0].day2||!c)return P.map((p,i
 function menu(h){mode='pick';const c=route[route.length-1];say(h+`<ul class="next">${list().map(([p,i,w])=>`<li><button data-i="${i}" ${w?'disabled':''}>${p.n}<span>${p.book?'<em>（已提前預訂 15:00）</em> ':''}${w||(p.day2||!c?p.a:p.home?'今晚住這':'約 '+mins(c,p)+' 分')+'　›'}</span></button></li>`).join('')}</ul>`,
     [need?['不去森窯了',()=>{need=false;show(cur)}]:null,['回去逛',()=>show(Math.max(cur,0)),'p']].filter(Boolean));hint();
   document.querySelectorAll('.next button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(Math.abs(cam-(i+1)*W)>W*1.6)cam=tgt=(i+1)*W-W*.9;show(i)})}
+$('#bk').onclick=e=>{e.stopPropagation();if(!confirm('要回行程網頁嗎？選到一半的路線不會保留喔。'))e.preventDefault()};
 $('#dots').onclick=()=>mode=='pick'&&menu(need?'雨天備案，點一間過去看看':'點一個，過去看看');
 async function scene(set,h,sub,then){mode='full';hide();$('#car').innerHTML=h+`<small>${sub}</small>`;$('#car').classList.add('on');await wait(450);P=set;cur=-1;build();me.style.opacity=1;mx=my=0;ms=1;face=1;cam=tgt=0;await wait(RM?300:750);mode='walk';tgt=W;frame.c=0;dots();$('#car').classList.remove('on');arrive.f=then}
 async function undo(){const h=hist.pop();route=h.r;now=h.now;if(!route.length){backup=null;need=false}const s=h.p;await scene(s,'倒回去','重選上一站',()=>browse(0))}
@@ -274,7 +274,7 @@ $('#sx').onclick=$('#ov').onclick=close;
 function tween(ms_,f){return new Promise(r=>{const s=performance.now();(function k(t){let x=cl((t-s)/ms_,0,1);x=sk?1:x;f(x<.5?2*x*x:1-(-2*x+2)**2/2);x<1?requestAnimationFrame(k):r()})(s)})}
 const hm=m=>`${m/60|0}:${String(m%60|0).padStart(2,'0')}`;
 function km(a,b){const r=Math.PI/180,x=(b.lng-a.lng)*r*Math.cos((a.lat+b.lat)/2*r),y=(b.lat-a.lat)*r;return 6371*Math.hypot(x,y)}
-const WD={L:['開動！','好好吃…','再一口就好','聊天聊天'],fudu:['先採橘子','三點進店','咖啡好香','再坐一下'],emeihu:['大佛好大','吹吹風','拍一張','米茶等我'],danya:['麵包出爐','配咖啡','好悠哉','再聊一下'],ganxin:['這顆好大','剪一顆','好甜！','裝一袋'],qilong:['過橋囉','慢慢走','好涼快','米茶衝了'],kaki:['好壯觀','拍一張','再拍一張','買一盒'],beipu:['逛老街','喝擂茶','這個好吃','再逛一下'],dashan:['草皮好大','米茶放風','麵包好香','坐一下'],sea:['吃海鮮！','去沙丘','風好大','看燈塔'],wandou:['先點餐','玩哪一盒？','我贏了！','再一局']};
+const WD={L:['開動！','好好吃…','再一口就好','聊天聊天'],fudu:['先採橘子','三點進店','咖啡好香','再坐一下'],danya:['麵包出爐','配咖啡','好悠哉','再聊一下'],ganxin:['這顆好大','剪一顆','好甜！','裝一袋'],qilong:['過橋囉','慢慢走','好涼快','米茶衝了'],kaki:['好壯觀','拍一張','再拍一張','買一盒'],beipu:['逛老街','喝擂茶','這個好吃','再逛一下'],dashan:['草皮好大','米茶放風','麵包好香','坐一下'],sea:['吃海鮮！','去沙丘','風好大','看燈塔'],wandou:['先點餐','玩哪一盒？','我贏了！','再一局']};
 const ask=()=>{mode='hello';hint();say('森窯在戶外，下雨就不能野餐。<br>再選一間雨天備案吧！',[['不去森窯了',()=>{need=false;show(cur)}],['看看有哪些',()=>browse(1),'p']])};
 async function go(p){if(mode!='pick')return;
   if(need){if(p.rain)return;backup=p;need=false;const s=P.find(q=>q.rain);show(P.indexOf(s));mode='wait';clearTimeout(show.t);say(`好，下雨就改吃<b>${p.n}</b>。<br>先當作晴天，去森窯野餐！`);const t=performance.now();while(!sk&&Math.abs(cam-tgt)>1&&performance.now()-t<2500)await wait(50);await wait(RM?200:1300);p=s}
