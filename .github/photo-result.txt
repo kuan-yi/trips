@@ -3,7 +3,6 @@ HAVE 2027-new-year/assets/lilai-premier-purple.jpg
 HAVE 2027-new-year/assets/lilai-premier-overview.jpg
 HAVE 2027-new-year/assets/lilai-premier-tub.jpg
 HAVE 2027-new-year/assets/w-gengye-out.jpg
-HAVE 2027-new-year/assets/w-gengye-room.jpg
 HAVE 2027-new-year/assets/w-gengye-chicken.jpg
 HAVE 2027-new-year/assets/w-gengye-pork.jpg
 HAVE 2027-new-year/assets/w-gengye-pepper.jpg
@@ -25,3 +24,27 @@ HAVE 2027-new-year/assets/w-senyao-2.jpg
 HAVE 2027-new-year/assets/w-senyao-4.jpg
 HAVE 2027-new-year/assets/w-ganxin-dog.jpg
 HAVE 2027-new-year/assets/w-ganxin-tree.jpg
+OK   2027-new-year/assets/w-emei-buddha1.jpg 869x1200
+OK   2027-new-year/assets/w-emei-buddha2.jpg 1000x782
+OK   2027-new-year/assets/w-emei-buddha3.jpg 1000x782
+OK   2027-new-year/assets/w-emei-trail.jpg 1000x770
+OK   2027-new-year/assets/w-emei-bridge.jpg 1000x594
+OK   2027-new-year/assets/w-emei-bridge2.jpg 745x1200
+OK   2027-new-year/assets/w-emei-hall.jpg 1000x726
+OK   2027-new-year/assets/w-danya-a.jpg 1200x900
+OK   2027-new-year/assets/w-danya-b.jpg 1200x900
+OK   2027-new-year/assets/w-danya-c.jpg 1200x900
+OK   2027-new-year/assets/w-danya-d.jpg 1200x900
+OK   2027-new-year/assets/w-danya-e.jpg 1200x900
+OK   2027-new-year/assets/w-danya-f.jpg 900x1200
+OK   2027-new-year/assets/w-danya-g.jpg 1200x900
+OK   2027-new-year/assets/w-danya-h.jpg 1200x900
+OK   2027-new-year/assets/w-danya-i.jpg 900x1200
+OK   2027-new-year/assets/w-yeshan-a.jpg 940x788
+OK   2027-new-year/assets/w-yeshan-b.jpg 1200x900
+OK   2027-new-year/assets/w-yeshan-c.jpg 900x1200
+OK   2027-new-year/assets/w-yeshan-d.jpg 900x1200
+OK   2027-new-year/assets/w-yeshan-e.jpg 1200x900
+OK   2027-new-year/assets/w-yeshan-f.jpg 900x1200
+OK   2027-new-year/assets/w-yeshan-g.jpg 1200x900
+OK   2027-new-year/assets/w-yeshan-h.jpg 1200x900
