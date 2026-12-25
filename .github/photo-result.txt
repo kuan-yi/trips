@@ -24,27 +24,43 @@ HAVE 2027-new-year/assets/w-senyao-2.jpg
 HAVE 2027-new-year/assets/w-senyao-4.jpg
 HAVE 2027-new-year/assets/w-ganxin-dog.jpg
 HAVE 2027-new-year/assets/w-ganxin-tree.jpg
-OK   2027-new-year/assets/w-emei-buddha1.jpg 869x1200
-OK   2027-new-year/assets/w-emei-buddha2.jpg 1000x782
-OK   2027-new-year/assets/w-emei-buddha3.jpg 1000x782
-OK   2027-new-year/assets/w-emei-trail.jpg 1000x770
-OK   2027-new-year/assets/w-emei-bridge.jpg 1000x594
-OK   2027-new-year/assets/w-emei-bridge2.jpg 745x1200
-OK   2027-new-year/assets/w-emei-hall.jpg 1000x726
-OK   2027-new-year/assets/w-danya-a.jpg 1200x900
-OK   2027-new-year/assets/w-danya-b.jpg 1200x900
-OK   2027-new-year/assets/w-danya-c.jpg 1200x900
-OK   2027-new-year/assets/w-danya-d.jpg 1200x900
-OK   2027-new-year/assets/w-danya-e.jpg 1200x900
-OK   2027-new-year/assets/w-danya-f.jpg 900x1200
-OK   2027-new-year/assets/w-danya-g.jpg 1200x900
-OK   2027-new-year/assets/w-danya-h.jpg 1200x900
-OK   2027-new-year/assets/w-danya-i.jpg 900x1200
-OK   2027-new-year/assets/w-yeshan-a.jpg 940x788
-OK   2027-new-year/assets/w-yeshan-b.jpg 1200x900
-OK   2027-new-year/assets/w-yeshan-c.jpg 900x1200
-OK   2027-new-year/assets/w-yeshan-d.jpg 900x1200
-OK   2027-new-year/assets/w-yeshan-e.jpg 1200x900
-OK   2027-new-year/assets/w-yeshan-f.jpg 900x1200
-OK   2027-new-year/assets/w-yeshan-g.jpg 1200x900
-OK   2027-new-year/assets/w-yeshan-h.jpg 1200x900
+HAVE 2027-new-year/assets/w-emei-buddha1.jpg
+HAVE 2027-new-year/assets/w-emei-buddha2.jpg
+HAVE 2027-new-year/assets/w-emei-buddha3.jpg
+HAVE 2027-new-year/assets/w-emei-trail.jpg
+HAVE 2027-new-year/assets/w-emei-bridge.jpg
+HAVE 2027-new-year/assets/w-emei-bridge2.jpg
+HAVE 2027-new-year/assets/w-emei-hall.jpg
+HAVE 2027-new-year/assets/w-danya-a.jpg
+HAVE 2027-new-year/assets/w-danya-b.jpg
+HAVE 2027-new-year/assets/w-danya-c.jpg
+HAVE 2027-new-year/assets/w-danya-d.jpg
+HAVE 2027-new-year/assets/w-danya-e.jpg
+HAVE 2027-new-year/assets/w-danya-f.jpg
+HAVE 2027-new-year/assets/w-danya-g.jpg
+HAVE 2027-new-year/assets/w-danya-h.jpg
+HAVE 2027-new-year/assets/w-danya-i.jpg
+HAVE 2027-new-year/assets/w-yeshan-a.jpg
+HAVE 2027-new-year/assets/w-yeshan-b.jpg
+HAVE 2027-new-year/assets/w-yeshan-c.jpg
+HAVE 2027-new-year/assets/w-yeshan-d.jpg
+HAVE 2027-new-year/assets/w-yeshan-e.jpg
+HAVE 2027-new-year/assets/w-yeshan-f.jpg
+HAVE 2027-new-year/assets/w-yeshan-g.jpg
+HAVE 2027-new-year/assets/w-yeshan-h.jpg
+OK   2027-new-year/assets/w-wandou-w1.jpg 911x583
+OK   2027-new-year/assets/w-wandou-w2.jpg 911x683
+OK   2027-new-year/assets/w-wandou-w3.jpg 911x683
+OK   2027-new-year/assets/w-wandou-w4.jpg 911x683
+OK   2027-new-year/assets/w-wandou-w5.jpg 911x683
+OK   2027-new-year/assets/w-wandou-w6.jpg 911x683
+OK   2027-new-year/assets/w-wandou-w7.jpg 911x683
+OK   2027-new-year/assets/w-wandou-w8.jpg 911x683
+OK   2027-new-year/assets/w-wandou-w9.jpg 911x683
+FAIL 2027-new-year/assets/w-wandou-d1.jpg http=403 text/html 5314
+FAIL 2027-new-year/assets/w-wandou-d2.jpg http=403 text/html 5297
+FAIL 2027-new-year/assets/w-wandou-d3.jpg http=403 text/html 5301
+FAIL 2027-new-year/assets/w-wandou-d4.jpg http=403 text/html 5300
+FAIL 2027-new-year/assets/w-wandou-d5.jpg http=403 text/html 5301
+FAIL 2027-new-year/assets/w-wandou-d6.jpg http=403 text/html 5300
+FAIL 2027-new-year/assets/w-wandou-d7.jpg http=403 text/html 5301
