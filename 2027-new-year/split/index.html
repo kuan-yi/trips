@@ -99,7 +99,7 @@ input::placeholder{color:#a5a496}
 <script>
 {
 // 後端網址（Google Apps Script）。通關碼不寫在這裡，放在群組連結的 # 後面。
-const API='', DEMO=false;
+const API='https://script.google.com/macros/s/AKfycbxK9GkI_X7Pk57DRXgbnTY7uTfbn4Eo-tpWK7xCMO7QTb-SCpACbNr43xsm4J8e25aJ/exec', DEMO=false;
 const LS='trip27-split', NM=['第一組男生','第一組女生','第二組女生','第二組男生','第三組媽媽','第三組爸爸'];
 const $=s=>document.querySelector(s), av=i=>`<img class="av" src="${$('#av'+i)?.src||`img/a${i+1}.webp`}" alt="${NM[i]}">`;
 const fm=n=>Math.round(n).toLocaleString('en-US'), bits=w=>[0,1,2,3,4,5].filter(i=>w>>i&1);
