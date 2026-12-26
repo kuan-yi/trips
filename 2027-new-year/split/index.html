@@ -45,18 +45,22 @@ hr{border:0;border-top:1.5px dashed #a9a89e;margin:14px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#23483a00,#23483a 28%)}
 .bar div{max-width:390px;margin:auto;display:flex;gap:10px}
 .bt{flex:1;min-height:56px;border-radius:4px;background:var(--gold);font-weight:700;font-size:19px;transition:transform .12s}
-.bt:active{transform:scale(.97)}.bt:disabled{opacity:.5}.bt.g{background:#f4efe2}
+a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}.bt:active{transform:scale(.97)}.bt:disabled{opacity:.5}.bt.g{background:#f4efe2}
 input{width:100%;border:0;background:none;outline:0;border-radius:0;padding:0}
 input::placeholder{color:#a5a496}
 #t{font-size:21px;font-weight:700;height:36px}
-#a{font-size:56px;font-weight:700;letter-spacing:-2px;text-align:right;height:62px;line-height:62px}
+#a{padding-right:3px;font-size:56px;font-weight:700;letter-spacing:-2px;text-align:right;height:62px;line-height:62px}
 .qk{display:flex;gap:6px;margin-top:6px;overflow-x:auto;scrollbar-width:none}.qk button{flex:none;min-height:40px;padding:0 13px;border:1px solid #bdb9a8;font-size:15px}
 .six{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.six button{aspect-ratio:1;border-radius:50%;padding:4px}.six .av{width:100%;height:100%;transition:opacity .15s}
+.six{align-items:start}.six button{display:block;border-radius:50%;padding:4px}.six .av{width:100%;height:auto;aspect-ratio:1/1;transition:opacity .15s}
 #p [aria-pressed=true] .av{box-shadow:0 0 0 2px var(--pap),0 0 0 4.5px var(--terra)}
 #w [aria-pressed=false] .av{opacity:.25;filter:grayscale(1)}
 .hd{display:flex;justify-content:space-between;align-items:center}.hd button{font-size:14px;min-height:40px;margin:-8px 0 -4px;padding-left:20px;color:var(--terra);font-weight:700}
-#del{display:block;margin:14px auto 0;min-height:44px;padding:0 20px;color:#f4efe2;font-size:15px}
+.top{position:relative}#del{position:absolute;right:10px;top:10px;min-height:44px;padding:0 10px;display:flex;align-items:center;gap:5px;font-size:16px;font-weight:700;color:var(--ink)}#del svg{width:19px;height:19px}
+#ask{position:fixed;inset:0;z-index:8;background:rgba(14,30,22,.62);display:grid;place-items:center;padding:24px}
+#ask>div{width:100%;max-width:330px;background:var(--pap) url(img/paper.webp);padding:24px 20px 20px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+#ask b{display:block;font-size:19px;overflow-wrap:anywhere}#ask p{color:var(--mut);font-size:15px;margin:4px 0 18px}
+#ask .bt{background:#e8e4d8}#ask #dy{background:var(--terra);color:#fff}
 #card{position:fixed;inset:0;z-index:9;background:#16301f;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));text-align:center;color:#f4efe2}
 #card>div{max-width:390px;margin:auto}#ci{display:block;margin:4px auto 14px;max-width:100%;max-height:58vh;-webkit-touch-callout:default;user-select:auto}
 #ch{margin-bottom:12px;font-size:16px}
@@ -80,7 +84,8 @@ input::placeholder{color:#a5a496}
 
 <main id="form" hidden>
 <div class="nav"><button id="bk">← 不記了</button></div>
-<form class="rc" id="f" autocomplete="off">
+<form class="rc top" id="f" autocomplete="off">
+<button type="button" id="del" aria-label="刪除這筆"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>刪除</button>
 <label class="lb" for="t">花了什麼</label><input id="t" maxlength="20" placeholder="例如：晚餐燒肉" enterkeyhint="next">
 <div class="qk" id="qk"></div><hr>
 <label class="lb" for="a">多少錢</label><input id="a" inputmode="numeric" maxlength="9" placeholder="0" enterkeyhint="done"><hr>
@@ -88,13 +93,14 @@ input::placeholder{color:#a5a496}
 <div class="hd"><span class="lb">誰要分（點一下取消）</span><button type="button" id="all">全選</button></div><div class="six" id="w"></div><hr>
 <div class="tot"><span id="nw"></span><b id="ea" style="font-size:24px"></b></div>
 </form>
-<button id="del">刪除這筆</button>
 <div class="bar"><div><button class="bt" id="ok">記下來</button></div></div>
 </main>
 
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="aq" hidden><div><b id="aq"></b><p>刪掉後，大家的帳本都會一起更新</p><div class="two"><button class="bt" id="dn">先不要</button><button class="bt" id="dy">刪除</button></div></div></div>
+
 <main id="lock" hidden><nav class="tabs" aria-label="網頁選單"><a href="../" class="lk">行程導覽</a><a href="../play/">選你們的路線</a><a href="./" class="on" aria-current="page">旅行記帳</a></nav><div class="rc" style="text-align:center"><h1>旅行記帳</h1><hr><p id="lt">請從 LINE 群組公告裡的連結打開。</p></div></main>
 
-<div id="card" hidden><div><div class="nav"><button id="cx">← 回帳本</button></div><img id="ci" alt="結算收據"><p id="ch"></p><div class="two"><button class="bt g" id="cc">複製圖片</button><button class="bt" id="cs">分享圖片</button></div></div></div>
+<div id="card" hidden><div><div class="nav"><button id="cx">← 回帳本</button></div><img id="ci" alt="結算收據"><p id="ch"></p><div class="two"><button class="bt g" id="cc">複製圖片</button><button class="bt" id="cs">分享圖片</button><a class="bt" id="cb" hidden>用 Chrome 打開</a></div></div></div>
 
 <script>
 {
@@ -106,7 +112,7 @@ const fm=n=>Math.round(n).toLocaleString('en-US'), bits=w=>[0,1,2,3,4,5].filter(
 const get=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}}, set=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
 let key=(location.hash.match(/^#k=([\w-]+)/)||[])[1]; if(key)set('key',key);else key=get('key');
 if(key)document.querySelectorAll('.tabs .lk').forEach(a=>a.href='../#k='+key);
-let base=get('rows')||[], pend=get('pend')||{}, mode=0, ed=null, cur, busy=false, bad=false, blob=null, armed=0;
+let base=get('rows')||[], pend=get('pend')||{}, mode=0, ed=null, cur, busy=false, bad=false, blob=null;
 if(DEMO&&!get('rows'))base=[['森窯披薩',1500,0,63],['福杜下午茶',1980,2,63],['晚餐燒肉',4800,5,60],['米茶清潔費',300,1,3]].map(([t,a,p,w],i)=>({id:'demo'+i,t,a,p,w,d:'1/2',c:i}));
 
 const rows=()=>{const m=new Map(base.map(r=>[r.id,r]));for(const[id,q]of Object.entries(pend))q.op=='del'?m.delete(id):m.set(id,q.row);return[...m.values()].sort((x,y)=>x.c-y.c)};
@@ -142,8 +148,8 @@ function draw(){
 const show=v=>{for(const i of['home','form','lock'])$('#'+i).hidden=i!=v;scrollTo(0,0)};
 
 function open_(r){
-  ed=r||null;armed=0;cur=r?{p:r.p,w:r.w}:{p:get('me')??-1,w:63};
-  $('#t').value=r?r.t:'';$('#a').value=r?fm(r.a):'';$('#del').hidden=!r;$('#del').textContent='刪除這筆';$('#bk').textContent=r?'← 不改了':'← 不記了';$('#ok').textContent=r?'改好了':'記下來';
+  ed=r||null;cur=r?{p:r.p,w:r.w}:{p:get('me')??-1,w:63};
+  $('#t').value=r?r.t:'';$('#a').value=r?fm(r.a):'';$('#del').hidden=!r;$('#bk').textContent=r?'← 不改了':'← 不記了';$('#ok').textContent=r?'改好了':'記下來';
   form();show('form');
 }
 const amt=()=>+$('#a').value.replace(/\D/g,'')||0;
@@ -151,7 +157,7 @@ function form(){
   document.querySelectorAll('#p button').forEach((b,i)=>b.setAttribute('aria-pressed',cur.p==i));
   document.querySelectorAll('#w button').forEach((b,i)=>b.setAttribute('aria-pressed',!!(cur.w>>i&1)));
   const k=bits(cur.w).length,a=amt();$('#all').hidden=cur.w==63;
-  $('#nw').textContent=k?`${k} 人分`:'還沒選誰要分';$('#ea').textContent=k?'每人 '+fm(a/k):'';
+  $('#nw').textContent=k?`${k} 人分`:'還沒選誰要分';$('#ea').textContent=k?(a%k?'每人約 ':'每人 ')+fm(a/k):'';
   $('#ok').disabled=!(a&&k&&cur.p>=0);
 }
 for(const id of['p','w'])for(let i=0;i<6;i++){const b=document.createElement('button');b.type='button';b.innerHTML=av(i);b.onclick=()=>{id=='p'?cur.p=i:cur.w^=1<<i;form()};$('#'+id).append(b)}
@@ -166,7 +172,9 @@ $('#ok').onclick=()=>{
   const n=new Date(),row={id:ed?ed.id:'r'+n.getTime().toString(36)+Math.random().toString(36).slice(2,7),t:$('#t').value.trim()||'其他',a:amt(),p:cur.p,w:cur.w,d:ed?ed.d:`${n.getMonth()+1}/${n.getDate()}`,c:ed?ed.c:n.getTime()};
   if(!ed)set('me',cur.p);push(row.id,{op:'put',row});
 };
-$('#del').onclick=()=>{if(!armed){armed=1;$('#del').textContent='再按一次就刪除';return}push(ed.id,{op:'del',row:{id:ed.id}})};
+$('#del').onclick=()=>{$('#aq').textContent=`要刪除「${ed.t}」嗎？`;$('#ask').hidden=false;$('#dn').focus()};
+$('#dn').onclick=()=>$('#ask').hidden=true;$('#ask').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.hidden=true};
+$('#dy').onclick=()=>{$('#ask').hidden=true;push(ed.id,{op:'del',row:{id:ed.id}})};
 function push(id,q){pend[id]=q;set('pend',pend);show('home');draw();sync()}
 
 async function call(q){
@@ -188,6 +196,8 @@ async function sync(){
 
 // ---- 收據圖 ----
 const mob=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
+// Android 的 LINE 內建瀏覽器不能存圖／分享圖，改請系統瀏覽器打開
+const inLine=/Android/i.test(navigator.userAgent)&&/\bLine\//i.test(navigator.userAgent);
 const file=()=>new File([blob],'元旦小旅行分帳.png',{type:'image/png'}), can=()=>{try{return!!navigator.canShare?.({files:[file()]})}catch(e){return false}};
 async function card(){
   await document.fonts.load('700 40px Plex','0');await document.fonts.load('700 40px "Noto Serif TC"','元旦小旅行').catch(()=>{});await document.fonts.ready;
@@ -208,10 +218,10 @@ async function card(){
   return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('blob')),'image/png'));
 }
 $('#sh').onclick=async()=>{const b=$('#sh');b.disabled=true;try{blob=await card();const o=$('#ci').src;$('#ci').src=URL.createObjectURL(blob);if(o)URL.revokeObjectURL(o);
-  const cp=!!(window.ClipboardItem&&navigator.clipboard?.write);$('#cc').hidden=!cp;$('#cs').hidden=DEMO||mob&&!can();$('#cs').textContent=mob?'分享圖片':'下載圖片';$('#ch').textContent=cp?'複製圖片，到 LINE 群組貼上':'長按圖片儲存，再傳到 LINE 群組';$('#card').hidden=false;$('#card').scrollTop=0}catch(e){console.error(e);$('#st').textContent='圖片沒做成，請再按一次'}b.disabled=false};
+  const cp=!!(window.ClipboardItem&&navigator.clipboard?.write);$('#cc').hidden=!cp;$('#cs').hidden=DEMO||/iPhone|iPad/.test(navigator.userAgent)&&!can();$('#cs').textContent=mob&&can()?'分享圖片':'下載圖片';$('#ch').textContent=cp?'複製圖片，到 LINE 群組貼上':'長按圖片儲存，再傳到 LINE 群組';$('#cb').hidden=!inLine;if(inLine){$('#cc').hidden=$('#cs').hidden=true;$('#cb').href=location.pathname+'?openExternalBrowser=1#k='+key;$('#ch').textContent='LINE 裡面不能存圖，請用 Chrome 打開，再按一次「分享結算」'}$('#card').hidden=false;$('#card').scrollTop=0}catch(e){console.error(e);$('#st').textContent='圖片沒做成，請再按一次'}b.disabled=false};
 $('#cx').onclick=()=>$('#card').hidden=true;
 $('#cc').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('#ch').textContent='複製好了，到 LINE 群組貼上就能傳'}catch(e){$('#ch').textContent='這裡不能直接複製，請長按圖片儲存'}};
-$('#cs').onclick=async()=>{if(mob){try{await navigator.share({files:[file()]})}catch(e){if(e.name!='AbortError')$('#ch').textContent='這裡不能直接分享，請長按圖片儲存'}return}const a=document.createElement('a');a.href=$('#ci').src;a.download='元旦小旅行分帳.png';a.click()};
+$('#cs').onclick=async()=>{if(mob&&can()){try{await navigator.share({files:[file()]})}catch(e){if(e.name!='AbortError')$('#ch').textContent='這裡不能直接分享，請長按圖片儲存'}return}const a=document.createElement('a');a.href=$('#ci').src;a.download='元旦小旅行分帳.png';a.click()};
 
 if(!DEMO&&!API){$('#lt').textContent='帳本準備中，很快就能用。';show('lock')}else if(!DEMO&&!key)show('lock');else{if(DEMO)$('#st').textContent='試用版，金額是舉例';draw();sync();
   if(!DEMO){setInterval(()=>{if(!document.hidden&&key&&$('#lock').hidden)sync()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#lock').hidden)sync()});addEventListener('online',()=>sync())}}
