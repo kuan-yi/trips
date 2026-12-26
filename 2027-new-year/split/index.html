@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>旅行記帳</title>
+<meta name="claude:search" content="旅行分帳頁，做成一張收據的樣子。輸入項目和金額，點頭像選誰先付、誰要分，會自動算出誰要給誰多少，並產生可分享的收據圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Plex;src:url(img/m5.woff2);font-weight:400 600}
+@font-face{font-family:Plex;src:url(img/m7.woff2);font-weight:700}
+:root{color-scheme:light;--ink:#23302a;--mut:#626860;--pap:#fdfcf8;--terra:#b8502b;--gold:#f0b64a;--av:#e8e4d8}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+html{background:#23483a}
+body{min-height:100vh;min-height:100dvh;background:#23483a url(img/felt.webp);color:var(--ink);font:400 17px/1.5 Plex,"Noto Sans TC","PingFang TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+main{max-width:430px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(112px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:6px;color:#f4efe2;font-size:15px}
+.nav a,.nav button{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.tabs{display:flex;gap:4px;padding:6px;margin-bottom:16px;border-radius:99px;background:#fdfcf8}.tabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:99px;font-size:15px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.tabs .on{background:#23483a;color:#fdfcf8}
+#st{text-align:center;color:#dfe5d8;font-size:14px;margin-top:12px;min-height:21px}
+.rc{background:var(--pap) url(img/paper.webp);box-shadow:0 10px 24px rgba(0,0,0,.35);padding:22px 20px}
+h1{font:700 22px/1.3 "Noto Serif TC","Songti TC",serif;text-align:center}
+.sb{text-align:center;font-size:14px;color:var(--mut)}
+hr{border:0;border-top:1.5px dashed #a9a89e;margin:14px 0}
+.lb{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.it{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;min-height:52px;text-align:left}
+.it b{font-size:19px;font-weight:700}
+.it .n{overflow-wrap:anywhere;line-height:1.3}.it small{display:block;font-size:13px;color:var(--mut)}.it small.er{color:var(--terra);font-weight:700}
+.av{display:block;border-radius:50%;background:var(--av);object-fit:cover}
+.it .av{width:34px;height:34px}
+.tot{display:flex;justify-content:space-between;align-items:baseline}.tot b{font-size:32px;font-weight:700;line-height:1.2}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);margin:10px 0 6px}
+.seg button{min-height:44px;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:var(--pap);font-weight:700}
+.py{display:flex;align-items:center;gap:9px;padding:8px 0}.py .av{width:42px;height:42px}.py .av+.av{margin-left:-20px;box-shadow:0 0 0 2px var(--pap)}
+.py i{font-style:normal;color:var(--terra);font-size:15px;font-weight:700}.py b{margin-left:auto;font-size:24px;font-weight:700}
+.emp{text-align:center;padding:26px 0;color:var(--mut)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#23483a00,#23483a 28%)}
+.bar div{max-width:390px;margin:auto;display:flex;gap:10px}
+.bt{flex:1;min-height:56px;border-radius:4px;background:var(--gold);font-weight:700;font-size:19px;transition:transform .12s}
+.bt:active{transform:scale(.97)}.bt:disabled{opacity:.5}.bt.g{background:#f4efe2}
+input{width:100%;border:0;background:none;outline:0;border-radius:0;padding:0}
+input::placeholder{color:#a5a496}
+#t{font-size:21px;font-weight:700;height:36px}
+#a{font-size:56px;font-weight:700;letter-spacing:-2px;text-align:right;height:62px;line-height:62px}
+.qk{display:flex;gap:6px;margin-top:6px;overflow-x:auto;scrollbar-width:none}.qk button{flex:none;min-height:40px;padding:0 13px;border:1px solid #bdb9a8;font-size:15px}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.six button{aspect-ratio:1;border-radius:50%;padding:4px}.six .av{width:100%;height:100%;transition:opacity .15s}
+#p [aria-pressed=true] .av{box-shadow:0 0 0 2px var(--pap),0 0 0 4.5px var(--terra)}
+#w [aria-pressed=false] .av{opacity:.25;filter:grayscale(1)}
+.hd{display:flex;justify-content:space-between;align-items:center}.hd button{font-size:14px;min-height:40px;margin:-8px 0 -4px;padding-left:20px;color:var(--terra);font-weight:700}
+#del{display:block;margin:14px auto 0;min-height:44px;padding:0 20px;color:#f4efe2;font-size:15px}
+#card{position:fixed;inset:0;z-index:9;background:#16301f;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));text-align:center;color:#f4efe2}
+#card>div{max-width:390px;margin:auto}#ci{display:block;margin:4px auto 14px;max-width:100%;max-height:58vh;-webkit-touch-callout:default;user-select:auto}
+#ch{margin-bottom:12px;font-size:16px}
+.two{display:flex;gap:10px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<nav class="tabs" aria-label="網頁選單"><a href="../" class="lk">行程導覽</a><a href="../play/">選你們的路線</a><a href="./" class="on" aria-current="page">旅行記帳</a></nav>
+<div class="rc">
+<h1>元旦小旅行</h1><p class="sb" id="cnt"></p><hr>
+<div id="ls"></div>
+<div id="sum"><hr><div class="tot"><span>合計</span><b id="tt"></b></div><hr>
+<div class="seg" id="seg"><button data-m="0">兩人一組算</button><button data-m="1">每個人分開算</button></div>
+<div id="py"></div></div>
+</div>
+<p id="st" role="status"></p>
+<div class="bar"><div><button class="bt g" id="sh">分享結算</button><button class="bt" id="add">記一筆</button></div></div>
+</main>
+
+<main id="form" hidden>
+<div class="nav"><button id="bk">← 不記了</button></div>
+<form class="rc" id="f" autocomplete="off">
+<label class="lb" for="t">花了什麼</label><input id="t" maxlength="20" placeholder="例如：晚餐燒肉" enterkeyhint="next">
+<div class="qk" id="qk"></div><hr>
+<label class="lb" for="a">多少錢</label><input id="a" inputmode="numeric" maxlength="9" placeholder="0" enterkeyhint="done"><hr>
+<span class="lb">誰先付</span><div class="six" id="p"></div><hr>
+<div class="hd"><span class="lb">誰要分（點一下取消）</span><button type="button" id="all">全選</button></div><div class="six" id="w"></div><hr>
+<div class="tot"><span id="nw"></span><b id="ea" style="font-size:24px"></b></div>
+</form>
+<button id="del">刪除這筆</button>
+<div class="bar"><div><button class="bt" id="ok">記下來</button></div></div>
+</main>
+
+<main id="lock" hidden><nav class="tabs" aria-label="網頁選單"><a href="../" class="lk">行程導覽</a><a href="../play/">選你們的路線</a><a href="./" class="on" aria-current="page">旅行記帳</a></nav><div class="rc" style="text-align:center"><h1>旅行記帳</h1><hr><p id="lt">請從 LINE 群組公告裡的連結打開。</p></div></main>
+
+<div id="card" hidden><div><div class="nav"><button id="cx">← 回帳本</button></div><img id="ci" alt="結算收據"><p id="ch"></p><div class="two"><button class="bt g" id="cc">複製圖片</button><button class="bt" id="cs">分享圖片</button></div></div></div>
+
+<script>
+{
+// 後端網址（Google Apps Script）。通關碼不寫在這裡，放在群組連結的 # 後面。
+const API='', DEMO=false;
+const LS='trip27-split', NM=['第一組男生','第一組女生','第二組女生','第二組男生','第三組媽媽','第三組爸爸'];
+const $=s=>document.querySelector(s), av=i=>`<img class="av" src="${$('#av'+i)?.src||`img/a${i+1}.webp`}" alt="${NM[i]}">`;
+const fm=n=>Math.round(n).toLocaleString('en-US'), bits=w=>[0,1,2,3,4,5].filter(i=>w>>i&1);
+const get=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}}, set=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
+let key=(location.hash.match(/^#k=([\w-]+)/)||[])[1]; if(key)set('key',key);else key=get('key');
+if(key)document.querySelectorAll('.tabs .lk').forEach(a=>a.href='../#k='+key);
+let base=get('rows')||[], pend=get('pend')||{}, mode=0, ed=null, cur, busy=false, bad=false, blob=null, armed=0;
+if(DEMO&&!get('rows'))base=[['森窯披薩',1500,0,63],['福杜下午茶',1980,2,63],['晚餐燒肉',4800,5,60],['米茶清潔費',300,1,3]].map(([t,a,p,w],i)=>({id:'demo'+i,t,a,p,w,d:'1/2',c:i}));
+
+const rows=()=>{const m=new Map(base.map(r=>[r.id,r]));for(const[id,q]of Object.entries(pend))q.op=='del'?m.delete(id):m.set(id,q.row);return[...m.values()].sort((x,y)=>x.c-y.c)};
+// 每筆乘 60 再分，1–6 人都能整除，最後才四捨五入
+function settle(R,md){
+  const n=Array(6).fill(0);
+  for(const r of R){const b=bits(r.w);n[r.p]+=r.a*60;for(const i of b)n[i]-=r.a*60/b.length}
+  const v=md?n:[n[0]+n[1],n[2]+n[3],n[4]+n[5]];
+  const f=v.map(x=>Math.floor(x/60));let left=-f.reduce((s,x)=>s+x,0);
+  v.map((x,i)=>[x/60-f[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>f[i]++);
+  const out=[];
+  // 先配對金額剛好相同的，轉帳筆數較少
+  for(let i=0;i<f.length;i++)for(let j=0;j<f.length;j++)if(f[i]<0&&f[j]==-f[i]){out.push([i,j,f[j]]);f[i]=f[j]=0}
+  for(;;){const i=f.indexOf(Math.min(...f)),j=f.indexOf(Math.max(...f));if(f[i]>=0)break;const x=Math.min(-f[i],f[j]);out.push([i,j,x]);f[i]+=x;f[j]-=x}
+  return out;
+}
+const who=(i,md)=>md?[i]:[i*2,i*2+1];
+
+function draw(){
+  const R=rows(),L=$('#ls');L.textContent='';
+  $('#cnt').textContent=R.length?`共 ${R.length} 筆，點一下可以修改`:'2027.01.02 – 01.03';
+  if(!R.length)L.innerHTML='<p class="emp">還沒有花費<br>按下面的「記一筆」開始</p>';
+  for(const r of R){const b=document.createElement('button');b.className='it';b.innerHTML=av(r.p)+'<span class="n"><span></span><small></small></span><b></b>';
+    b.querySelector('.n span').textContent=r.t;const s=b.querySelector('small'),k=bits(r.w).length;
+    s.textContent=pend[r.id]&&bad?'還沒存好，連上網路會再試':`${r.d}　${k==6?'6 人分':`${k} 人分`}`;s.classList.toggle('er',!!(pend[r.id]&&bad));
+    b.lastChild.textContent=fm(r.a);b.onclick=()=>open_(r);L.append(b)}
+  $('#sum').hidden=!R.length;$('#sh').hidden=!R.length;
+  $('#tt').textContent=fm(R.reduce((s,r)=>s+r.a,0));
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));
+  const T=settle(R,mode);
+  $('#py').innerHTML=T.length?`<p class="sb" style="margin:8px 0 2px">轉帳 ${T.length} 筆就結清</p>`+T.map(([a,b,x])=>`<div class="py">${who(a,mode).map(av).join('')}<i>給</i>${who(b,mode).map(av).join('')}<b>${fm(x)}</b></div>`).join(''):'<p class="sb" style="padding:12px 0">剛剛好，不用轉帳</p>';
+}
+const show=v=>{for(const i of['home','form','lock'])$('#'+i).hidden=i!=v;scrollTo(0,0)};
+
+function open_(r){
+  ed=r||null;armed=0;cur=r?{p:r.p,w:r.w}:{p:get('me')??-1,w:63};
+  $('#t').value=r?r.t:'';$('#a').value=r?fm(r.a):'';$('#del').hidden=!r;$('#del').textContent='刪除這筆';$('#bk').textContent=r?'← 不改了':'← 不記了';$('#ok').textContent=r?'改好了':'記下來';
+  form();show('form');
+}
+const amt=()=>+$('#a').value.replace(/\D/g,'')||0;
+function form(){
+  document.querySelectorAll('#p button').forEach((b,i)=>b.setAttribute('aria-pressed',cur.p==i));
+  document.querySelectorAll('#w button').forEach((b,i)=>b.setAttribute('aria-pressed',!!(cur.w>>i&1)));
+  const k=bits(cur.w).length,a=amt();$('#all').hidden=cur.w==63;
+  $('#nw').textContent=k?`${k} 人分`:'還沒選誰要分';$('#ea').textContent=k?'每人 '+fm(a/k):'';
+  $('#ok').disabled=!(a&&k&&cur.p>=0);
+}
+for(const id of['p','w'])for(let i=0;i<6;i++){const b=document.createElement('button');b.type='button';b.innerHTML=av(i);b.onclick=()=>{id=='p'?cur.p=i:cur.w^=1<<i;form()};$('#'+id).append(b)}
+for(const x of['午餐','咖啡','晚餐','點心','停車','住宿','清潔費']){const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{$('#t').value=x;$('#a').focus()};$('#qk').append(b)}
+$('#a').oninput=()=>{const a=Math.min(amt(),9999999);$('#a').value=a?fm(a):'';form()};
+$('#t').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#a').focus()}};
+$('#f').onsubmit=e=>e.preventDefault();$('#a').onkeydown=e=>{if(e.key=='Enter')$('#a').blur()};
+$('#all').onclick=()=>{cur.w=63;form()};
+$('#add').onclick=()=>open_();$('#bk').onclick=()=>show('home');
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(b){mode=+b.dataset.m;draw()}};
+$('#ok').onclick=()=>{
+  const n=new Date(),row={id:ed?ed.id:'r'+n.getTime().toString(36)+Math.random().toString(36).slice(2,7),t:$('#t').value.trim()||'其他',a:amt(),p:cur.p,w:cur.w,d:ed?ed.d:`${n.getMonth()+1}/${n.getDate()}`,c:ed?ed.c:n.getTime()};
+  if(!ed)set('me',cur.p);push(row.id,{op:'put',row});
+};
+$('#del').onclick=()=>{if(!armed){armed=1;$('#del').textContent='再按一次就刪除';return}push(ed.id,{op:'del',row:{id:ed.id}})};
+function push(id,q){pend[id]=q;set('pend',pend);show('home');draw();sync()}
+
+async function call(q){
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({k:key,...q}),signal:c.signal});const j=await r.json();if(!j.ok)throw Error(j.e||'fail');return j.rows}finally{clearTimeout(to)}
+}
+async function sync(){
+  if(DEMO){base=rows();pend={};set('rows',base);set('pend',{});return draw()}
+  if(busy)return;busy=true;$('#st').textContent=Object.keys(pend).length?'儲存中…':'';
+  try{
+    let id;while((id=Object.keys(pend)[0])){const q=pend[id];base=await call(q);if(pend[id]===q)delete pend[id];set('rows',base);set('pend',pend)}
+    base=await call({op:'list'});set('rows',base);bad=false;$('#st').textContent='已同步';
+  }catch(e){
+    if(e.message=='key'){set('key',null);$('#lt').textContent='這條連結不能用了，請從 LINE 群組公告重新打開。';busy=false;return show('lock')}
+    bad=true;$('#st').textContent='目前連不上，會再試';
+  }
+  busy=false;draw();
+}
+
+// ---- 收據圖 ----
+const mob=/iPhone|iPad|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
+const file=()=>new File([blob],'元旦小旅行分帳.png',{type:'image/png'}), can=()=>{try{return!!navigator.canShare?.({files:[file()]})}catch(e){return false}};
+async function card(){
+  await document.fonts.load('700 40px Plex','0');await document.fonts.load('700 40px "Noto Serif TC"','元旦小旅行').catch(()=>{});await document.fonts.ready;
+  const im=await Promise.all([0,1,2,3,4,5].map(async i=>{const g=new Image();g.src=$('#p').children[i].firstChild.src;await g.decode();return g}));
+  const R=rows(),T=settle(R,mode),W=1080,M=60,P=M+56,E=W-P,H=M*2+250+R.length*76+190+90+Math.max(1,T.length)*136-20;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),S='Plex,"Noto Sans TC","PingFang TC",sans-serif';
+  x.fillStyle='#23483a';x.fillRect(0,0,W,H);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=40;x.shadowOffsetY=16;x.fillStyle='#fdfcf8';x.fillRect(M,M,W-M*2,H-M*2);x.shadowColor='transparent';
+  const tx=(s,X,Y,f,col='#23302a',al='left')=>{x.font=f+' '+S;x.fillStyle=col;x.textAlign=al;x.fillText(s,X,Y)};
+  const ln=Y=>{x.strokeStyle='#a9a89e';x.lineWidth=3;x.setLineDash([12,9]);x.beginPath();x.moveTo(P,Y);x.lineTo(E,Y);x.stroke();x.setLineDash([])};
+  const face=(i,X,Y,r)=>{x.fillStyle='#fdfcf8';x.beginPath();x.arc(X,Y,r+5,0,7);x.fill();x.save();x.beginPath();x.arc(X,Y,r,0,7);x.clip();x.drawImage(im[i],X-r,Y-r,r*2,r*2);x.restore()};
+  let y=M+92;x.font='700 54px "Noto Serif TC","Songti TC",serif';x.fillStyle='#23302a';x.textAlign='center';x.fillText('元旦小旅行',W/2,y);tx('2027.01.02 – 01.03',W/2,y+52,'500 32px','#626860','center');
+  y+=96;ln(y);y+=62;
+  for(const r of R){const a=fm(r.a);tx(a,E,y,'700 44px',undefined,'right');const aw=x.measureText(a).width,k=` ${bits(r.w).length} 人`;x.font='500 28px '+S;const kw=x.measureText(k).width;
+    let s=r.t;x.font='500 40px '+S;while(x.measureText(s).width>E-P-aw-kw-40)s=s.slice(0,-1);if(s!=r.t)s=s.slice(0,-1)+'…';tx(s,P,y,'500 40px');const w=x.measureText(s).width;tx(k,P+w+10,y,'500 28px','#626860');y+=76}
+  ln(y-26);y+=66;tx('合計',P,y,'500 40px');tx(fm(R.reduce((s,r)=>s+r.a,0)),E,y+4,'700 72px',undefined,'right');y+=46;ln(y);y+=66;
+  tx(T.length?`轉帳 ${T.length} 筆就結清`:'剛剛好，不用轉帳',P,y,'500 34px','#626860');y+=88;
+  for(const[a,b,v]of T){let X=P+50;for(const i of who(a,mode)){face(i,X,y,48);X+=62}X+=22;tx('給',X,y+13,'700 38px','#b8502b','center');X+=84;for(const i of who(b,mode)){face(i,X,y,48);X+=62}tx(fm(v),E,y+20,'700 62px',undefined,'right');y+=136}
+  return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('blob')),'image/png'));
+}
+$('#sh').onclick=async()=>{const b=$('#sh');b.disabled=true;try{blob=await card();const o=$('#ci').src;$('#ci').src=URL.createObjectURL(blob);if(o)URL.revokeObjectURL(o);
+  const cp=!!(window.ClipboardItem&&navigator.clipboard?.write);$('#cc').hidden=!cp;$('#cs').hidden=DEMO||mob&&!can();$('#cs').textContent=mob?'分享圖片':'下載圖片';$('#ch').textContent=cp?'複製圖片，到 LINE 群組貼上':'長按圖片儲存，再傳到 LINE 群組';$('#card').hidden=false;$('#card').scrollTop=0}catch(e){console.error(e);$('#st').textContent='圖片沒做成，請再按一次'}b.disabled=false};
+$('#cx').onclick=()=>$('#card').hidden=true;
+$('#cc').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('#ch').textContent='複製好了，到 LINE 群組貼上就能傳'}catch(e){$('#ch').textContent='這裡不能直接複製，請長按圖片儲存'}};
+$('#cs').onclick=async()=>{if(mob){try{await navigator.share({files:[file()]})}catch(e){if(e.name!='AbortError')$('#ch').textContent='這裡不能直接分享，請長按圖片儲存'}return}const a=document.createElement('a');a.href=$('#ci').src;a.download='元旦小旅行分帳.png';a.click()};
+
+if(!DEMO&&!API){$('#lt').textContent='帳本準備中，很快就能用。';show('lock')}else if(!DEMO&&!key)show('lock');else{if(DEMO)$('#st').textContent='試用版，金額是舉例';draw();sync();
+  if(!DEMO){setInterval(()=>{if(!document.hidden&&key&&$('#lock').hidden)sync()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#lock').hidden)sync()});addEventListener('online',()=>sync())}}
+}
+</script>
+</body>
+</html>

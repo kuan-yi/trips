@@ -668,12 +668,11 @@ stroke-linecap:round; stroke-linejoin:round; flex:none}
 <p class="hx-en" lang="en">New Year Road Trip</p>
 <div class="hx-cars"><i></i><i></i><i></i><img src="assets/hero-cars.webp" width="1300" height="650" alt="三台車載著大家和狗狗出發"></div>
 </header>
-<nav class="nav" aria-label="行程段落">
+<nav class="nav" aria-label="網頁選單">
 <div class="wrap nav-in">
-<a href="#map">地點總覽</a>
-<a href="#plan">行程邏輯</a>
-<a href="#pool">口袋名單</a>
-<a href="#play" class="nav-play">選你們的路線</a>
+<a href="./" class="active" aria-current="page">行程導覽</a>
+<a href="play/">選你們的路線</a>
+<a href="split/" id="navSplit">旅行記帳</a>
 </div>
 </nav>
 <main class="wrap">
@@ -1303,21 +1302,9 @@ bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) :
 }
 window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
-if ('IntersectionObserver' in window){
-var links = document.querySelectorAll('.nav a');
-var spy = new IntersectionObserver(function(entries){
-entries.forEach(function(en){
-if (!en.isIntersecting) return;
-for (var i = 0; i < links.length; i++){
-links[i].classList.toggle('active', links[i].getAttribute('href') === '#' + en.target.id);
-}
-});
-}, {rootMargin:'-35% 0px -55% 0px'});
-['map','plan','pool'].forEach(function(id){
-var el = document.getElementById(id);
-if (el) spy.observe(el);
-});
-}
+// 群組連結帶的通關碼，帶去記帳頁
+var k = (location.hash.match(/^#k=[\w-]+/) || [])[0];
+if (k) document.getElementById('navSplit').href = 'split/' + k;
 })();
 
 </script>
@@ -1715,7 +1702,8 @@ mountLayer(1);
 .hs-btn.prev{left:8px} .hs-btn.next{right:8px}
 .hs-btn[disabled]{opacity:0; pointer-events:none}
 @media (hover:hover) and (pointer:fine){ .hs-btn{display:flex} }
-.nav a.nav-play{color:#c2481c;font-weight:800}
+.nav-in{overflow:visible}.nav .nav-in a{flex:1 1 0;justify-content:center;min-height:44px;padding:7px 4px;font-size:.95rem;letter-spacing:.02em}
+@media(min-width:760px){.nav .nav-in a{flex:0 1 180px}}
 #play{scroll-margin-top:84px}
 /* 選路線：整張就是一個按鈕 */
 .play{position:relative;display:block;overflow:hidden;margin:44px 0 26px;padding:24px 22px 0;border-radius:20px;background:#e5602f;color:#fdf3df;text-decoration:none;box-shadow:0 8px 0 #ad4219,0 18px 28px rgba(120,50,20,.28);transition:transform .14s,box-shadow .14s,background .2s;-webkit-tap-highlight-color:transparent}
